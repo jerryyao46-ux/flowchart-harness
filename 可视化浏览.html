@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>流程图制作 Harness v2.1 · 科研流程图参考与配色库</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050814;
+  --bg-elev:#0b1122;
+  --glass:rgba(13, 20, 38, 0.74);
+  --glass-strong:rgba(16, 25, 48, 0.88);
+  --glass-hover:rgba(22, 34, 62, 0.84);
+  --ink:#f1f5f9;
+  --sub:#94a3b8;
+  --muted:#64748b;
+  --line:rgba(148, 163, 184, 0.16);
+  --line-strong:rgba(148, 163, 184, 0.28);
+  --accent:#38bdf8;
+  --accent-2:#818cf8;
+  --accent-3:#c084fc;
+  --accent-grad:linear-gradient(135deg,#38bdf8 0%,#818cf8 52%,#c084fc 100%);
+  --accent-soft:rgba(56, 189, 248, 0.14);
+  --gold:#f59e0b;
+  --gold-soft:rgba(245, 158, 11, 0.16);
+  --ok:#34d399;
+  --ok-soft:rgba(52, 211, 153, 0.14);
+  --warn:#fb923c;
+  --warn-bg:rgba(251, 146, 60, 0.12);
+  --chip:rgba(148, 163, 184, 0.12);
+  --code-bg:rgba(6, 10, 22, 0.82);
+  --shadow:0 18px 46px -14px rgba(0, 0, 0, 0.65);
+  --shadow-glow:0 0 0 1px rgba(56, 189, 248, 0.28), 0 16px 40px -12px rgba(56, 189, 248, 0.24);
+  --radius:16px;
+  --radius-sm:10px;
+  --stage-bg:#ffffff;
+  --stage-frame:rgba(255,255,255,0.06);
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#ffffff;
+  --bg-elev:#ffffff;
+  --glass:rgba(255, 255, 255, 0.90);
+  --glass-strong:rgba(255, 255, 255, 0.96);
+  --glass-hover:rgba(248, 250, 252, 0.98);
+  --ink:#0f172a;
+  --sub:#475569;
+  --muted:#64748b;
+  --line:rgba(15, 23, 42, 0.10);
+  --line-strong:rgba(15, 23, 42, 0.18);
+  --accent:#2563eb;
+  --accent-2:#6366f1;
+  --accent-3:#9333ea;
+  --accent-grad:linear-gradient(135deg,#2563eb 0%,#6366f1 55%,#9333ea 100%);
+  --accent-soft:rgba(37, 99, 235, 0.10);
+  --gold:#d97706;
+  --gold-soft:rgba(217, 119, 6, 0.12);
+  --ok:#059669;
+  --ok-soft:rgba(5, 150, 105, 0.11);
+  --warn:#c2410c;
+  --warn-bg:rgba(234, 88, 12, 0.09);
+  --chip:rgba(15, 23, 42, 0.06);
+  --code-bg:#f8fafc;
+  --shadow:0 14px 36px -14px rgba(15, 23, 42, 0.14);
+  --shadow-glow:0 0 0 1px rgba(37, 99, 235, 0.28), 0 16px 36px -14px rgba(37, 99, 235, 0.22);
+  --stage-frame:rgba(15, 23, 42, 0.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Microsoft YaHei UI","PingFang SC","Segoe UI","Noto Sans SC",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.65;
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:background .35s ease, color .35s ease;
+}
+
+/* ---------- 动态背景层（星轨极光 + 交互流线网格） ---------- */
+.ambient-layer{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+#bg-canvas{
+  position:absolute;inset:0;width:100%;height:100%;opacity:.58;
+  transition:opacity .4s ease;
+}
+[data-theme="light"] #bg-canvas{opacity:.18}
+.aurora{
+  position:absolute;border-radius:50%;filter:blur(100px);opacity:.26;
+  animation:auroraDrift 18s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.aurora.a1{width:560px;height:560px;left:-120px;top:-140px;background:radial-gradient(circle,#38bdf8,transparent 70%)}
+.aurora.a2{width:620px;height:620px;right:-140px;top:12%;background:radial-gradient(circle,#818cf8,transparent 70%);animation-delay:-6s;animation-duration:22s}
+.aurora.a3{width:520px;height:520px;left:30%;bottom:-180px;background:radial-gradient(circle,#2dd4bf,transparent 70%);animation-delay:-11s;animation-duration:25s;opacity:.18}
+[data-theme="light"] .aurora{opacity:.06}
+.grid-overlay{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(148,163,184,0.16) 1px, transparent 0);
+  background-size:32px 32px;
+  mask-image:radial-gradient(ellipse 80% 65% at 50% 15%, #000 35%, transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 65% at 50% 15%, #000 35%, transparent 100%);
+}
+@keyframes auroraDrift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(38px,26px,0) scale(1.08)}
+  100%{transform:translate3d(-26px,44px,0) scale(.96)}
+}
+
+/* ---------- 滚动条美化 ---------- */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.28);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:rgba(56,189,248,0.5)}
+
+/* ---------- 主容器 ---------- */
+.wrap{
+  position:relative;z-index:1;
+  max-width:1280px;margin:0 auto;padding:24px 22px 96px;
+}
+
+/* ---------- 顶部栏与标题 ---------- */
+header.top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  margin-bottom:22px;padding-top:4px;
+}
+.brand-block{flex:1 1 560px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 12px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--line);
+  backdrop-filter:blur(12px);
+  font-size:12px;color:var(--sub);letter-spacing:.4px;margin-bottom:10px;
+}
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--ok);
+  box-shadow:0 0 0 0 rgba(52,211,153,0.7);
+  animation:beacon 2.2s infinite;
+}
+@keyframes beacon{
+  0%{box-shadow:0 0 0 0 rgba(52,211,153,0.7)}
+  70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}
+  100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}
+}
+header.top h1{
+  font-size:clamp(26px, 3.2vw, 38px);
+  font-weight:800;letter-spacing:-.5px;line-height:1.18;
+  background:linear-gradient(110deg, var(--ink) 18%, var(--accent) 55%, var(--accent-3) 96%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:titleSheen 8s linear infinite;
+}
+@keyframes titleSheen{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+header.top p{color:var(--sub);margin-top:8px;font-size:14.5px;max-width:760px}
+header.top p b{color:var(--ink);font-weight:600}
+
+.top-actions{
+  display:flex;align-items:center;gap:10px;padding-top:6px;
+}
+.icon-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--line);background:var(--glass);
+  backdrop-filter:blur(14px);
+  color:var(--ink);border-radius:999px;padding:8px 15px;
+  font-size:13px;font-family:inherit;cursor:pointer;
+  transition:all .22s cubic-bezier(0.22,1,0.36,1);
+}
+.icon-pill:hover{border-color:var(--accent);box-shadow:var(--shadow-glow);transform:translateY(-1px)}
+.icon-pill .dot-ind{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* ---------- 悬浮磁吸胶囊导航 ---------- */
+.nav-dock-wrap{
+  position:sticky;top:12px;z-index:40;margin:0 0 26px;
+  display:flex;justify-content:center;
+}
+nav.tabs{
+  position:relative;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;
+  padding:6px;border-radius:999px;
+  background:var(--glass-strong);
+  border:1px solid var(--line-strong);
+  backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:var(--shadow);
+}
+.nav-pill{
+  position:absolute;top:6px;left:6px;height:38px;
+  border-radius:999px;background:var(--accent-grad);
+  box-shadow:0 6px 20px -4px rgba(56,189,248,0.55);
+  transition:transform .38s cubic-bezier(0.22,1,0.36,1), width .38s cubic-bezier(0.22,1,0.36,1), height .3s ease;
+  pointer-events:none;z-index:0;
+}
+nav.tabs button{
+  position:relative;z-index:1;
+  border:none;background:transparent;
+  padding:9px 18px;border-radius:999px;
+  font-size:14px;font-weight:500;cursor:pointer;color:var(--sub);
+  font-family:inherit;display:inline-flex;align-items:center;gap:7px;
+  transition:color .25s ease;
+  white-space:nowrap;
+}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button.active{color:#ffffff;font-weight:600}
+nav.tabs button .nav-badge{
+  font-size:11px;padding:1px 7px;border-radius:999px;
+  background:rgba(148,163,184,0.18);color:inherit;
+  font-family:Consolas,monospace;
+}
+nav.tabs button.active .nav-badge{background:rgba(255,255,255,0.22)}
+
+/* ---------- 标签页切入动画 ---------- */
+section.tab{display:none}
+section.tab.active{display:block;animation:tabEnter .42s cubic-bezier(0.16,1,0.3,1) both}
+@keyframes tabEnter{
+  from{opacity:0;transform:translateY(14px) scale(.992)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* ---------- 玻璃拟态卡片 + 鼠标追光 ---------- */
+.card, .stat, .howto, .pal-card{
+  position:relative;
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:var(--shadow);
+  transition:border-color .28s ease, transform .3s cubic-bezier(0.22,1,0.36,1), box-shadow .3s ease;
+  overflow:hidden;
+}
+.spotlight::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(380px circle at var(--mx, -200px) var(--my, -200px), rgba(56,189,248,0.15), transparent 58%);
+  opacity:0;transition:opacity .3s ease;
+}
+.spotlight:hover::before{opacity:1}
+.spotlight > *{position:relative;z-index:1}
+
+.card{padding:22px 24px;margin-bottom:18px}
+.muted{color:var(--sub)}
+.small{font-size:13px}
+
+/* ---------- 总览：英雄架构 + KPI Bento ---------- */
+.hero-banner{
+  display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:center;
+  padding:26px 28px;margin-bottom:20px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(56,189,248,0.16), transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(192,132,252,0.15), transparent 48%),
+    var(--glass);
+}
+@media (max-width:920px){.hero-banner{grid-template-columns:1fr}}
+.hero-copy h2{font-size:22px;font-weight:700;margin-bottom:8px;letter-spacing:-.2px}
+.hero-copy p{color:var(--sub);font-size:14px;margin-bottom:16px}
+.hero-cta-row{display:flex;gap:10px;flex-wrap:wrap}
+
+.hero-pipeline-svg{
+  width:100%;height:auto;display:block;
+  border-radius:12px;border:1px solid var(--line);
+  background:rgba(5,9,20,0.48);
+  padding:8px;
+}
+[data-theme="light"] .hero-pipeline-svg{background:rgba(248,250,252,0.92)}
+.hp-title{fill:#f1f5f9;font-size:11.5px;font-weight:700}
+.hp-sub{fill:#94a3b8;font-size:9.5px}
+.hp-gold{fill:#fde68a;font-size:11.5px;font-weight:700}
+.hp-final-sub{fill:#bae6fd;font-size:9.5px}
+[data-theme="light"] .hp-title{fill:#0f172a}
+[data-theme="light"] .hp-sub{fill:#475569}
+[data-theme="light"] .hp-gold{fill:#b45309}
+[data-theme="light"] .hp-final-sub{fill:#1d4ed8}
+.pipe-line{
+  stroke-dasharray:6 6;
+  animation:dashFlow 1.6s linear infinite;
+}
+@keyframes dashFlow{
+  from{stroke-dashoffset:24}
+  to{stroke-dashoffset:0}
+}
+.no-anim .pipe-line, .no-anim .mini-flow-line, .no-anim .aurora{animation:none !important}
+
+.hero{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;
+}
+@media (max-width:860px){.hero{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:500px){.hero{grid-template-columns:1fr}}
+.stat{
+  padding:20px 22px;cursor:pointer;
+}
+.stat:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow-glow)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.stat-icon{
+  width:34px;height:34px;border-radius:10px;
+  display:grid;place-items:center;font-size:16px;
+  background:var(--accent-soft);color:var(--accent);
+}
+.stat b{
+  display:block;font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1.1;
+  background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat span{display:block;color:var(--sub);font-size:13px;margin-top:4px}
+.stat .stat-arrow{font-size:12px;color:var(--muted);transition:transform .2s, color .2s}
+.stat:hover .stat-arrow{transform:translateX(4px);color:var(--accent)}
+
+/* 总览：生信联动精选速览 */
+.bio-spotlight-card{padding:22px 24px;margin-bottom:20px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.section-head h3{font-size:17px;display:flex;align-items:center;gap:8px}
+.bio-featured-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;
+}
+.bio-mini-tile{
+  border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  background:var(--glass-strong);cursor:pointer;
+  transition:all .24s cubic-bezier(0.22,1,0.36,1);
+}
+.bio-mini-tile:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow-glow)}
+.bio-mini-tile .bmt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.bio-mini-tile .bmt-name{font-size:14px;font-weight:700}
+.bio-mini-tile .bmt-id{font-size:11px;font-family:Consolas,monospace;color:var(--muted)}
+.bio-mini-swatches{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px}
+.bio-mini-swatches span{flex:1;transition:flex .25s ease}
+.bio-mini-tile:hover .bio-mini-swatches span:hover{flex:1.8}
+.bio-mini-tile p{font-size:12px;color:var(--sub)}
+
+.overview-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media (max-width:860px){.overview-grid{grid-template-columns:1fr}}
+.howto{padding:22px 24px}
+.howto h3{margin-bottom:12px;font-size:16.5px;display:flex;align-items:center;gap:8px}
+.howto ol{padding-left:20px}
+.howto li{margin:8px 0;color:var(--sub);font-size:14px}
+.howto li b{color:var(--ink)}
+.howto code{
+  background:var(--chip);border:1px solid var(--line);
+  padding:2px 8px;border-radius:6px;font-size:12.5px;color:var(--accent);font-family:Consolas,monospace;
+}
+
+/* ---------- 通用按钮与搜索框 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:none;border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;
+  cursor:pointer;font-family:inherit;
+  transition:all .24s cubic-bezier(0.22,1,0.36,1);
+}
+.btn.primary{
+  background:var(--accent-grad);color:#fff;
+  box-shadow:0 8px 24px -6px rgba(56,189,248,0.55);
+}
+.btn.primary:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 12px 28px -6px rgba(129,140,248,0.65)}
+.btn.primary:active{transform:translateY(0)}
+.btn.ghost{
+  background:var(--glass);border:1px solid var(--line-strong);color:var(--ink);
+}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.btn.sm{padding:6px 12px;font-size:12.5px;border-radius:8px}
+
+.search-box{
+  position:relative;flex:1 1 240px;max-width:360px;
+}
+.search-box input{
+  width:100%;padding:9px 14px 9px 36px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--glass-strong);
+  color:var(--ink);font-size:13.5px;font-family:inherit;outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search-box input::placeholder{color:var(--muted)}
+.search-box .s-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;pointer-events:none}
+
+/* ---------- 徽章 ---------- */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;
+  border:1px solid transparent;white-space:nowrap;
+}
+.badge.gold{background:var(--gold-soft);color:var(--gold);border-color:rgba(245,158,11,0.32)}
+.badge.cyan{background:var(--accent-soft);color:var(--accent);border-color:rgba(56,189,248,0.32)}
+.badge.ok{background:var(--ok-soft);color:var(--ok);border-color:rgba(52,211,153,0.3)}
+.badge.muted{background:var(--chip);color:var(--sub);border-color:var(--line)}
+
+/* ---------- 图式库 ---------- */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.chip-group{display:flex;gap:8px;flex-wrap:wrap}
+.chip-btn{
+  border:1px solid var(--line);background:var(--glass);
+  border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;color:var(--sub);font-family:inherit;
+  transition:all .22s ease;
+}
+.chip-btn:hover{border-color:var(--accent);color:var(--ink)}
+.chip-btn.active{background:var(--accent-grad);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 6px 18px -6px rgba(56,189,248,0.55)}
+
+.style-layout{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+@media (max-width:900px){.style-layout{grid-template-columns:1fr}}
+.style-list{
+  display:flex;flex-direction:column;gap:7px;
+  position:sticky;top:76px;max-height:calc(100vh - 104px);overflow-y:auto;padding-right:4px;
+}
+.style-item{
+  position:relative;background:var(--glass);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px 12px 16px;cursor:pointer;
+  transition:all .22s cubic-bezier(0.22,1,0.36,1);
+}
+.style-item::after{
+  content:"";position:absolute;left:0;top:18%;bottom:18%;width:3px;border-radius:0 4px 4px 0;
+  background:var(--accent-grad);opacity:0;transform:scaleY(.3);transition:all .24s ease;
+}
+.style-item:hover{border-color:var(--line-strong);background:var(--glass-hover);transform:translateX(3px)}
+.style-item.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:var(--shadow-glow)}
+.style-item.active::after{opacity:1;transform:scaleY(1)}
+.style-item h4{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.style-item .tag{
+  flex:none;display:inline-block;background:var(--accent-soft);color:var(--accent);
+  font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;
+}
+.style-item .tag.special{background:var(--chip);color:var(--sub)}
+.style-item p{color:var(--sub);font-size:12px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+
+.style-detail{min-height:460px;animation:detailSlide .3s cubic-bezier(0.16,1,0.3,1)}
+@keyframes detailSlide{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.style-detail h2{font-size:23px;font-weight:800;letter-spacing:-.3px}
+.style-detail .freq{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--warn);background:var(--warn-bg);border:1px solid rgba(251,146,60,0.28);
+  padding:4px 12px;border-radius:999px;font-size:12.5px;margin-bottom:14px;
+}
+.ascii-wrap{position:relative;margin:10px 0 16px}
+.ascii{
+  background:var(--code-bg);border:1px solid var(--line-strong);border-radius:12px;
+  padding:18px;overflow-x:auto;font-family:Consolas,"Cascadia Code","Courier New",monospace;
+  font-size:13px;line-height:1.52;white-space:pre;color:#e2e8f0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);
+}
+[data-theme="light"] .ascii{color:#1e293b}
+.ascii-copy{
+  position:absolute;top:10px;right:10px;
+  border:1px solid var(--line-strong);background:var(--glass-strong);color:var(--sub);
+  border-radius:7px;padding:4px 10px;font-size:11.5px;cursor:pointer;font-family:inherit;
+  transition:all .2s;
+}
+.ascii-copy:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- 矢量骨架可视化舞台 ---------- */
+.skel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin:18px 0 10px;
+}
+.skel-head h5{margin:0}
+.skel-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.skel-pal-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid var(--line-strong);background:var(--glass);color:var(--sub);
+  border-radius:999px;padding:3px 9px;font-size:11.5px;cursor:pointer;font-family:inherit;
+  transition:all .18s;
+}
+.skel-pal-btn i{width:9px;height:9px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,0.14)}
+.skel-pal-btn:hover{border-color:var(--accent);color:var(--ink)}
+.skel-pal-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.skel-pal-sel{
+  border:1px solid var(--line-strong);background:var(--glass-strong);color:var(--ink);
+  border-radius:8px;padding:3px 8px;font-size:11.5px;font-family:inherit;cursor:pointer;outline:none;
+  max-width:170px;
+}
+.skel-pal-sel:focus{border-color:var(--accent)}
+.skel-seg{
+  display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--glass);
+}
+.skel-seg button{
+  border:none;background:transparent;color:var(--sub);padding:4px 10px;font-size:11.5px;
+  cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.skel-seg button.active{background:var(--accent);color:#fff;font-weight:600}
+.skel-stage{
+  border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;
+  background:var(--stage-frame);box-shadow:var(--shadow);margin:0 0 16px;
+}
+.skel-stage-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 14px;border-bottom:1px solid var(--line);
+  font-size:11.5px;color:var(--sub);background:var(--glass);
+}
+.skel-canvas{
+  padding:14px 16px;background:#ffffff;
+  transition:background .25s ease;
+}
+.skel-canvas svg{display:block;width:100%;height:auto;max-height:360px}
+.sk-node{transition:transform .2s ease, filter .2s ease;transform-box:fill-box;transform-origin:center}
+.sk-node:hover{filter:brightness(0.97) drop-shadow(0 3px 6px rgba(15,23,42,0.12))}
+.sk-flow{stroke-dasharray:6 5;animation:dashFlow 2.6s linear infinite}
+body.no-anim .sk-flow{animation:none;stroke-dasharray:4 4}
+
+.style-detail h5{
+  margin:18px 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--accent);display:flex;align-items:center;gap:8px;
+}
+.style-detail ol{padding-left:22px}
+.style-detail li{margin:7px 0;color:var(--ink);font-size:14px}
+.bench-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.bench-row figure{
+  flex:1 1 360px;max-width:620px;margin:0;
+  border:1px solid var(--line);border-radius:12px;padding:10px;
+  background:var(--stage-frame);
+  transition:border-color .24s, transform .24s;
+}
+.bench-row figure:hover{border-color:var(--accent);transform:translateY(-2px)}
+.bench-row img{
+  width:100%;height:auto;max-height:560px;object-fit:contain;
+  border-radius:8px;cursor:zoom-in;background:#fff;display:block;
+}
+.bench-row figcaption{font-size:12px;color:var(--sub);margin-top:8px;display:flex;align-items:center;justify-content:space-between}
+.warnbox{
+  background:var(--warn-bg);border:1px solid rgba(251,146,60,0.34);border-left:4px solid var(--warn);
+  padding:12px 16px;border-radius:10px;margin-top:16px;font-size:13.5px;color:var(--ink);
+}
+
+/* ---------- 配色库 Studio ---------- */
+.pal-controls{
+  display:flex;flex-direction:column;gap:14px;margin-bottom:20px;
+  padding:16px 18px;border-radius:var(--radius);
+  background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);
+}
+.pal-controls-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.cat-tabs button{
+  border:1px solid var(--line);background:var(--glass-strong);border-radius:10px;
+  padding:7px 14px;cursor:pointer;font-size:13px;color:var(--sub);font-family:inherit;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:all .22s cubic-bezier(0.22,1,0.36,1);
+}
+.cat-tabs button:hover{border-color:var(--accent);color:var(--ink);transform:translateY(-1px)}
+.cat-tabs button.bio-tab{border-color:rgba(245,158,11,0.34)}
+.cat-tabs button.active{
+  background:var(--accent-grad);color:#fff;border-color:transparent;font-weight:600;
+  box-shadow:0 6px 18px -6px rgba(56,189,248,0.55);
+}
+.cat-tabs button .c-cnt{font-size:11px;opacity:.78;font-family:Consolas,monospace}
+
+.stage-switches{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mini-toggle{
+  border:1px solid var(--line);background:var(--glass-strong);color:var(--sub);
+  border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer;font-family:inherit;
+  transition:all .2s;
+}
+.mini-toggle.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+.pal-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(355px,1fr));gap:18px;
+}
+@media (max-width:440px){.pal-grid{grid-template-columns:1fr}}
+.pal-card{
+  padding:18px;display:flex;flex-direction:column;gap:12px;
+  animation:cardRise .44s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes cardRise{
+  from{opacity:0;transform:translateY(16px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.pal-card:hover{border-color:var(--accent);box-shadow:var(--shadow-glow);transform:translateY(-3px)}
+.pal-card.is-approved{
+  border-color:rgba(245,158,11,0.36);
+  background:
+    radial-gradient(circle at 90% 8%, rgba(245,158,11,0.12), transparent 46%),
+    var(--glass);
+}
+.pal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pal-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pal-card h4{font-size:16px;font-weight:700;display:flex;align-items:center;gap:7px}
+.pal-card h4 .pno{
+  font-family:Consolas,monospace;font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);
+}
+.pal-card.is-approved h4 .pno{background:var(--gold-soft);color:var(--gold)}
+.pal-card .meta{color:var(--sub);font-size:12.5px;margin-top:3px;line-height:1.45}
+.use-pal-btn{
+  flex:none;border:1px solid var(--line-strong);background:var(--glass-strong);
+  color:var(--ink);border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;
+}
+.use-pal-btn:hover{background:var(--accent-grad);border-color:transparent;color:#fff;transform:translateY(-1px)}
+
+/* 动态 SVG 迷你流程图舞台（保持精准纸面浅底） */
+.stage-bezel{
+  border:1px solid var(--line-strong);border-radius:12px;padding:8px;
+  background:var(--stage-frame);
+}
+.stage-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:10.5px;color:var(--muted);padding:0 4px 6px;font-family:Consolas,monospace;
+}
+.stage-dots{display:inline-flex;gap:4px}
+.stage-dots i{width:6px;height:6px;border-radius:50%;display:block;background:var(--line-strong)}
+.mini-flow{
+  border-radius:9px;padding:10px 8px;
+  background:var(--stage-bg);
+  border:1px solid rgba(15,23,42,0.08);
+  transition:background .3s ease;
+}
+.mini-flow svg{width:100%;height:auto;display:block}
+.mini-flow-line{
+  stroke-dasharray:4 4;
+  animation:dashFlow 1.4s linear infinite;
+}
+.mf-node{transition:transform .2s ease, filter .2s ease;cursor:pointer;transform-box:fill-box;transform-origin:center}
+.mf-node:hover, .mf-node.hl{filter:drop-shadow(0 3px 6px rgba(15,23,42,0.22));transform:scale(1.035)}
+
+/* 生信同源 8 色原色带 */
+.bio-bridge{
+  border:1px solid var(--line);border-radius:10px;padding:10px 11px;
+  background:rgba(148,163,184,0.06);
+}
+.bio-bridge-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11.5px;margin-bottom:7px;
+}
+.bio-bridge-head code{font-family:Consolas,monospace;color:var(--accent);font-size:11px}
+.bio-swatches{display:flex;gap:4px;margin-bottom:7px}
+.bio-sw{
+  flex:1;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,0.14);
+  cursor:pointer;position:relative;transition:transform .2s, flex .22s;
+}
+.bio-sw:hover{transform:translateY(-2px);flex:1.6;z-index:2}
+.bio-sw::after{
+  content:attr(data-hex);position:absolute;left:50%;bottom:calc(100% + 5px);
+  transform:translateX(-50%) scale(.9);opacity:0;pointer-events:none;
+  background:#0f172a;color:#fff;font-size:10px;font-family:Consolas,monospace;
+  padding:2px 6px;border-radius:5px;white-space:nowrap;
+  transition:all .16s ease;box-shadow:0 4px 12px rgba(0,0,0,0.35);
+}
+.bio-sw:hover::after{opacity:1;transform:translateX(-50%) scale(1)}
+.bio-grad-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bio-grad-item span{display:block;font-size:10px;color:var(--muted);margin-bottom:3px}
+.bio-grad-bar{height:7px;border-radius:999px;border:1px solid rgba(0,0,0,0.12)}
+
+/* 角色色值表 */
+.role-table{width:100%;border-collapse:collapse;font-size:12px}
+.role-table tr{transition:background .16s ease}
+.role-table tr:hover, .role-table tr.hl{background:var(--accent-soft)}
+.role-table td{padding:5px 7px;border-top:1px solid var(--line)}
+.role-table tr:first-child td{border-top:none}
+.sw{
+  display:inline-block;width:15px;height:15px;border-radius:4px;
+  border:1px solid rgba(15,23,42,0.18);vertical-align:-3px;margin-right:7px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,0.2);
+}
+.hexbtn{
+  border:1px solid var(--line);background:var(--chip);border-radius:6px;
+  font-size:11px;padding:2px 8px;cursor:pointer;color:var(--ink);
+  font-family:Consolas,monospace;transition:all .18s ease;
+}
+.hexbtn:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.hexbtn.copied{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.contrast{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11.5px;color:var(--ok);padding-top:6px;border-top:1px dashed var(--line);
+}
+
+/* 机制角色色网格 */
+.role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:12px}
+.role-chip-card{
+  display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:11px;
+  border:1px solid var(--line);background:var(--glass-strong);
+  transition:border-color .2s, transform .2s;
+}
+.role-chip-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.role-swatch-lg{
+  flex:none;width:36px;height:36px;border-radius:9px;border:1px solid rgba(15,23,42,0.16);
+}
+.role-chip-body{min-width:0;flex:1}
+.role-chip-body h5{font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px}
+.role-chip-body p{font-size:11.5px;color:var(--sub)}
+
+/* ---------- 指令生成器 ---------- */
+.gen-presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.preset-pill{
+  border:1px solid var(--line-strong);background:var(--glass);color:var(--ink);
+  border-radius:999px;padding:6px 14px;font-size:12.5px;cursor:pointer;font-family:inherit;
+  transition:all .22s;
+}
+.preset-pill:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);transform:translateY(-1px)}
+
+.gen-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start}
+@media (max-width:920px){.gen-grid{grid-template-columns:1fr}}
+.gen-form label{display:block;font-size:13.5px;font-weight:700;margin:15px 0 7px;color:var(--ink)}
+.gen-form label:first-child{margin-top:0}
+.gen-form select,.gen-form input,.gen-form textarea{
+  width:100%;border:1px solid var(--line-strong);border-radius:10px;
+  padding:10px 13px;font-size:13.5px;font-family:inherit;
+  background:var(--bg-elev);color:var(--ink);outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+.gen-form select:focus,.gen-form input:focus,.gen-form textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);
+}
+.gen-form textarea{resize:vertical;min-height:76px}
+.gen-form .hint{font-size:12px;color:var(--sub);margin-top:5px}
+.gen-out pre{
+  background:var(--code-bg);border:1px solid var(--line-strong);border-radius:12px;
+  padding:16px;font-size:12.8px;white-space:pre-wrap;word-break:break-word;
+  max-height:460px;overflow-y:auto;line-height:1.72;color:#e2e8f0;
+  font-family:"Microsoft YaHei UI",Consolas,monospace;
+}
+[data-theme="light"] .gen-out pre{color:#1e293b}
+.copybar{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+/* ---------- 避坑与演进 ---------- */
+.anti-item{
+  display:flex;gap:16px;align-items:flex-start;padding:15px 0;
+  border-bottom:1px solid var(--line);
+}
+.anti-item:last-child{border-bottom:none}
+.anti-rank{
+  flex:none;width:38px;height:38px;border-radius:12px;
+  background:var(--warn-bg);border:1px solid rgba(251,146,60,0.34);
+  color:var(--warn);font-weight:800;display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-family:Consolas,monospace;
+}
+.anti-body{flex:1}
+.anti-body h4{font-size:15px;margin-bottom:4px}
+.anti-bar-track{height:6px;border-radius:999px;background:var(--chip);overflow:hidden;margin-top:7px;max-width:340px}
+.anti-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--warn),#ef4444);transition:width .9s cubic-bezier(0.22,1,0.36,1)}
+
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:10px}
+.insight-tile{
+  padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--glass-strong);
+}
+.insight-tile .ins-num{
+  font-family:Consolas,monospace;font-size:11px;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);padding:2px 8px;border-radius:999px;display:inline-block;margin-bottom:6px;
+}
+.insight-tile h4{font-size:14px;margin-bottom:4px}
+.insight-tile p{font-size:13px;color:var(--sub)}
+
+.era-timeline{position:relative;padding-left:22px;margin-top:10px}
+.era-timeline::before{
+  content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;
+  background:var(--accent-grad);border-radius:999px;
+}
+.era-row{
+  position:relative;display:grid;grid-template-columns:112px 1.2fr .85fr 1fr;gap:14px;
+  padding:14px 16px;margin-bottom:12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--glass-strong);font-size:13.5px;
+}
+@media (max-width:860px){.era-row{grid-template-columns:1fr}}
+.era-row::before{
+  content:"";position:absolute;left:-20px;top:20px;width:10px;height:10px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);
+}
+.era-row b{color:var(--accent);font-family:Consolas,monospace;font-size:15px}
+.era-row .cell-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+
+/* ---------- Lightbox ---------- */
+.lightbox{
+  position:fixed;inset:0;background:rgba(4,7,16,.88);backdrop-filter:blur(14px);
+  display:flex;z-index:120;align-items:center;justify-content:center;flex-direction:column;
+  padding:28px;opacity:0;pointer-events:none;transition:opacity .26s ease;
+}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{
+  max-width:92vw;max-height:80vh;object-fit:contain;background:#fff;
+  border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,0.6);
+  transform:scale(.94);transition:transform .3s cubic-bezier(0.22,1,0.36,1);
+}
+.lightbox.open img{transform:scale(1)}
+.lightbox .lb-caption{color:#e2e8f0;margin-top:14px;font-size:14px;text-align:center}
+.lightbox .lb-hint{color:#94a3b8;font-size:12px;margin-top:4px}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:34px;
+  transform:translateX(-50%) translateY(22px) scale(.95);
+  background:var(--glass-strong);color:var(--ink);
+  border:1px solid var(--accent);backdrop-filter:blur(18px);
+  box-shadow:0 12px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(56,189,248,0.25);
+  padding:10px 22px;border-radius:999px;font-size:13.5px;font-weight:600;
+  opacity:0;pointer-events:none;transition:all .28s cubic-bezier(0.22,1,0.36,1);z-index:150;
+  display:flex;align-items:center;gap:8px;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+
+/* ---------- 页脚 ---------- */
+footer{
+  margin-top:54px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;text-align:center;line-height:1.8;
+}
+footer code{background:var(--chip);padding:2px 7px;border-radius:5px;color:var(--accent);font-family:Consolas,monospace}
+footer a{color:var(--accent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.empty-state{
+  grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--sub);
+  border:1px dashed var(--line-strong);border-radius:var(--radius);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="ambient-layer" aria-hidden="true">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+  <canvas id="bg-canvas"></canvas>
+  <div class="grid-overlay"></div>
+</div>
+
+<div class="wrap">
+<header class="top">
+  <div class="brand-block">
+    <div class="eyebrow">
+      <span class="pulse-dot"></span>
+      <span>HARNESS v2.1 · 生信配色联动 · 100% 离线可用</span>
+    </div>
+    <h1>流程图制作 Harness</h1>
+    <p>基于 <b>110 张真实国自然医学部中标标书技术路线图</b>（2003–2023）实证蒸馏，精选保留 <b>30 套高质感配色</b>（19 套生信分析 Harness 同源联动 + 11 套精选基础柔和体系）—— 图式库 × 30 套精选配色 × 实时动态预览 × 一键指令生成。</p>
+  </div>
+  <div class="top-actions">
+    <button class="icon-pill" id="btn-anim" title="开关流光与粒子动画"><span class="dot-ind"></span><span id="anim-label">动效 ON</span></button>
+    <button class="icon-pill" id="btn-theme" title="切换浅色 / 深色主题"><span id="theme-label">☀ 浅色</span></button>
+  </div>
+</header>
+
+<div class="nav-dock-wrap">
+  <nav class="tabs" id="tabs">
+    <div class="nav-pill" id="nav-pill"></div>
+    <button data-tab="overview" class="active">总览</button>
+    <button data-tab="styles">图式库 <span class="nav-badge" id="nav-style-cnt">18</span></button>
+    <button data-tab="palettes">配色库 <span class="nav-badge" id="nav-pal-cnt">30</span></button>
+    <button data-tab="generator">指令生成器</button>
+    <button data-tab="pitfalls">避坑与演进</button>
+  </nav>
+</div>
+
+<!-- ============ 总览 ============ -->
+<section class="tab active" id="tab-overview">
+  <div class="card hero-banner spotlight">
+    <div class="hero-copy">
+      <h2>让标书技术路线图与生信主图拥有同一套高级视觉基因</h2>
+      <p>从 1791 张标书图库分层抽样蒸馏的 18 种骨架图式，搭配精炼去冗后的 30 套 W3C AA 高级低饱和配色（含人民币奶白版、敦煌矿彩、宋瓷丹砂等 19 套生信联动体系 + 11 套精选基础柔和体系），所有色卡支持一键复制与指令自动注入。</p>
+      <div class="hero-cta-row">
+        <button class="btn primary" onclick="jumpToBioPalettes()">★ 浏览 19 套生信联动配色</button>
+        <button class="btn ghost" onclick="activateTab('generator')">⚡ 打开指令生成器</button>
+        <button class="btn ghost" onclick="activateTab('styles')">浏览 18 种标杆图式</button>
+      </div>
+    </div>
+    <div>
+      <svg class="hero-pipeline-svg" viewBox="0 0 460 198" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Harness 工作流动态示意图">
+        <defs>
+          <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#818cf8"/>
+          </linearGradient>
+          <linearGradient id="hg2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#34d399"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient>
+          <linearGradient id="hg3" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#f472b6"/>
+          </linearGradient>
+        </defs>
+        <!-- 连接轨迹 -->
+        <path class="pipe-line" d="M128 46 H178 M282 46 H332" stroke="url(#hg1)" stroke-width="2" stroke-linecap="round"/>
+        <path class="pipe-line" d="M388 68 V98 C388 112 378 116 364 116 H96 C82 116 72 120 72 134 V142" stroke="url(#hg2)" stroke-width="2" stroke-linecap="round"/>
+        <path class="pipe-line" d="M128 164 H178 M282 164 H332" stroke="url(#hg3)" stroke-width="2" stroke-linecap="round"/>
+        <!-- 节点 1 -->
+        <rect x="16" y="22" width="112" height="48" rx="10" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.4"/>
+        <text x="72" y="42" text-anchor="middle" class="hp-title">01 需求澄清</text>
+        <text x="72" y="58" text-anchor="middle" class="hp-sub">主题 · 模块 · 画布</text>
+        <!-- 节点 2 -->
+        <rect x="178" y="22" width="104" height="48" rx="10" fill="rgba(129,140,248,0.16)" stroke="#818cf8" stroke-width="1.4"/>
+        <text x="230" y="42" text-anchor="middle" class="hp-title">02 图式选型</text>
+        <text x="230" y="58" text-anchor="middle" class="hp-sub">12 主 + 6 特殊</text>
+        <!-- 节点 3 -->
+        <rect x="332" y="22" width="112" height="48" rx="10" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="388" y="42" text-anchor="middle" class="hp-gold">03 同源配色</text>
+        <text x="388" y="58" text-anchor="middle" class="hp-sub">19 生信 + 11 精选</text>
+        <!-- 节点 4 -->
+        <rect x="16" y="140" width="112" height="48" rx="10" fill="rgba(52,211,153,0.15)" stroke="#34d399" stroke-width="1.4"/>
+        <text x="72" y="160" text-anchor="middle" class="hp-title">04 方法挂箭头</text>
+        <text x="72" y="176" text-anchor="middle" class="hp-sub">9–12 框极限克制</text>
+        <!-- 节点 5 -->
+        <rect x="178" y="140" width="104" height="48" rx="10" fill="rgba(192,132,252,0.16)" stroke="#c084fc" stroke-width="1.4"/>
+        <text x="230" y="160" text-anchor="middle" class="hp-title">05 九项自检</text>
+        <text x="230" y="176" text-anchor="middle" class="hp-sub">W3C AA · 零反模式</text>
+        <!-- 节点 6 -->
+        <rect x="332" y="140" width="112" height="48" rx="10" fill="rgba(56,189,248,0.22)" stroke="url(#hg1)" stroke-width="1.8"/>
+        <text x="388" y="160" text-anchor="middle" class="hp-title">06 PPTX 交付</text>
+        <text x="388" y="176" text-anchor="middle" class="hp-final-sub">原生可编辑矢量</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero" id="stats"></div>
+
+  <div class="card bio-spotlight-card spotlight">
+    <div class="section-head">
+      <h3><span class="badge gold">NEW SYNC</span> 生信分析 Harness 同源配色速览（19 套已同步）</h3>
+      <button class="btn ghost sm" onclick="jumpToBioPalettes()">查看全部 19 套生信联动 →</button>
+    </div>
+    <div class="bio-featured-grid" id="bio-featured"></div>
+  </div>
+
+  <div class="overview-grid">
+    <div class="howto spotlight">
+      <h3>三种使用方式</h3>
+      <ol>
+        <li><b>在 AI 编程助手里直接制作</b>（推荐）：说「按照 <code>流程图制作.md</code> 帮我画 XX 的技术路线图」，自动完成选式、同源配色、绘制与 9 项自检。</li>
+        <li><b>在工作台浏览选型 + 一键生成指令</b>：在「图式库」选定骨架、在「配色库」挑一套方案（支持直接点击「载入生成器」），一键复制完整指令。</li>
+        <li><b>人工对照标杆实图绘制</b>：每个主图式均附 ASCII 结构图、画法要点与真实中标标书标杆图（点击可无损放大）。</li>
+      </ol>
+    </div>
+    <div class="howto spotlight">
+      <h3>三条硬核实证规律</h3>
+      <ol>
+        <li><b>方法挂箭头，不做成框</b>：<code>←WB/qPCR</code>、给药方式写在连线旁，节点只留名词短语（6 个分析批次独立验证）。</li>
+        <li><b>单主干平行分支汇流 20 年最稳</b>（占比 ~40%）；2020 年后横带分层型成为高分新贵。</li>
+        <li><b>红色只给一个对象 + 生信同源色系</b>：全图 ≤5 个低饱和色相，一色固定一类节点，与论文生信图保持统一美学语言。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 图式库 ============ -->
+<section class="tab" id="tab-styles">
+  <div class="toolbar">
+    <div class="chip-group" id="style-filter">
+      <button class="chip-btn active" data-f="all">全部（18）</button>
+      <button class="chip-btn" data-f="main">主图式（12）</button>
+      <button class="chip-btn" data-f="special">特殊图式（6）</button>
+    </div>
+    <div class="search-box">
+      <span class="s-ico">⌕</span>
+      <input type="text" id="style-search" placeholder="搜索图式名称 / 场景（如：横带、双轨、动物）...">
+    </div>
+  </div>
+  <div class="style-layout">
+    <div class="style-list" id="style-list"></div>
+    <div class="card style-detail spotlight" id="style-detail"></div>
+  </div>
+</section>
+
+<!-- ============ 配色库 ============ -->
+<section class="tab" id="tab-palettes">
+  <div class="pal-controls">
+    <div class="pal-controls-top">
+      <div class="cat-tabs" id="pal-filter"></div>
+      <div class="search-box">
+        <span class="s-ico">⌕</span>
+        <input type="text" id="pal-search" placeholder="搜索编号、名称或生信ID（如 P01 / 人民币 / 敦煌）...">
+      </div>
+    </div>
+    <div class="pal-controls-top">
+      <div class="small muted" id="pal-summary">正在展示 30 套精选配色方案 · 悬停流程图节点可联动高亮下方色值行，点击色值即可复制 HEX</div>
+      <div class="stage-switches">
+        <button class="mini-toggle on" id="toggle-paper-white">纸白实印底 #FFFFFF</button>
+        <button class="mini-toggle" id="toggle-paper-warm">奶白质感底 #FCFBF8</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pal-grid" id="pal-grid"></div>
+
+  <div class="card spotlight" style="margin-top:22px">
+    <div class="section-head">
+      <h3>机制通路角色色（E 类 · 可叠加于任一主方案）</h3>
+      <span class="badge cyan">同图角色色 ≤4 种 · 颜色不作唯一载体</span>
+    </div>
+    <div class="role-grid" id="role-grid"></div>
+    <p class="small muted" style="margin-top:12px">规则：激活 / 抑制语义必须同时用箭头端点样式（尖头 = 激活、T 形端 = 抑制）与文字标注；文字一律 <code>#374151</code>。</p>
+  </div>
+</section>
+
+<!-- ============ 指令生成器 ============ -->
+<section class="tab" id="tab-generator">
+  <div class="gen-presets" id="gen-presets"></div>
+  <div class="gen-grid">
+    <div class="card gen-form spotlight">
+      <label>① 图式骨架</label>
+      <select id="g-style"></select>
+      <div class="hint" id="g-style-hint"></div>
+
+      <label>② 配色方案（含 19 套生信同源配色）</label>
+      <select id="g-pal"></select>
+      <div class="hint" id="g-pal-hint">机制通路图可叠加「机制通路角色色」；与生信图表联用推荐 G/H 类生信联动配色。</div>
+
+      <label>③ 研究方向 / 核心科学内容（一句话）</label>
+      <textarea id="g-topic" placeholder="例：lncRNA MALAT1 通过 miR-141/YY1 轴调控膀胱癌细胞铁死亡的机制研究（临床队列 + 体外机制 + 体内验证）"></textarea>
+
+      <label>④ 图的用途</label>
+      <select id="g-purpose">
+        <option value="标书技术路线图（A4 纵向插入申请书）">标书技术路线图（A4 纵向）</option>
+        <option value="开题/结题汇报 PPT（宽幅演示）">开题 / 结题汇报 PPT（宽幅）</option>
+        <option value="论文框架图 / graphical abstract">论文框架图 / Graphical Abstract</option>
+        <option value="实验分组与时间安排（配套小图）">实验分组与时间安排（配套小图）</option>
+      </select>
+
+      <label>⑤ 交付格式要求</label>
+      <select id="g-deliver">
+        <option value="PowerPoint 原生可编辑 PPTX（推荐，便于后续修改）">PowerPoint 原生可编辑 PPTX（推荐）</option>
+        <option value="PPTX + PNG 预览">PPTX + 高清 PNG 预览</option>
+        <option value="draw.io / XML 源文件">draw.io / XML 源文件</option>
+      </select>
+
+      <div class="copybar">
+        <button class="btn primary" id="g-copy">📋 复制完整绘制指令</button>
+        <button class="btn ghost" id="g-copy-short">复制精简版指令</button>
+      </div>
+    </div>
+
+    <div class="card gen-out spotlight">
+      <div class="section-head" style="margin-bottom:10px">
+        <h3 style="font-size:15.5px">实时效果预览</h3>
+        <span class="badge ok" id="g-char-count">0 字</span>
+      </div>
+      <div id="g-visual"></div>
+      <div class="section-head" style="margin:18px 0 8px">
+        <h3 style="font-size:15.5px">生成的 AI 绘制指令</h3>
+        <span class="small muted">可直接粘贴给 Claude / GPT / 设计师</span>
+      </div>
+      <pre id="g-preview"></pre>
+      <p class="small muted" style="margin-top:10px">「复制完整指令」包含全部画法要点、生信同源色值与高频反模式避坑清单；精简版保留核心骨架与硬性铁律。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 避坑与演进 ============ -->
+<section class="tab" id="tab-pitfalls">
+  <div class="card spotlight">
+    <div class="section-head">
+      <h3>高频反模式 TOP5（按标书实证出现频率）</h3>
+      <span class="badge gold">交付前必查一票否决项</span>
+    </div>
+    <p class="small muted" style="margin-bottom:8px">来自 110 张中标标书的反面统计——跨批次反复撞见的属于“行业通病”，务必在最终导出前清零。</p>
+    <div id="anti-list"></div>
+  </div>
+
+  <div class="card spotlight">
+    <div class="section-head">
+      <h3>铁律清单（全部 18 种图式通用）</h3>
+    </div>
+    <div class="insight-grid" id="insight-list"></div>
+  </div>
+
+  <div class="card spotlight">
+    <div class="section-head">
+      <h3>中标标书流程图 20 年演进（2003 → 2023）</h3>
+      <span class="badge cyan">骨架不变 · 视觉升维</span>
+    </div>
+    <div class="era-timeline" id="era-list"></div>
+    <p class="small muted" style="margin-top:10px">骨架本身（根 → 分支 → 汇流 → 结论）二十年未变，变的只是视觉编码手段。当前高分主流 = 虚线圆角容器 + 低饱和语义色 + 方法挂箭头。</p>
+  </div>
+</section>
+
+<footer>
+  流程图制作 Harness v2.1 · 110 张真实国自然中标标书实证蒸馏 × 19 套生信分析 Harness 同源配色同步 · 零依赖 PPTX 机检验收<br>
+  同步配色 <code>python 维护工具/sync_bio_palettes.py</code> · 重建页面 <code>python 维护工具/build_data.py</code> · PPTX 自检 <code>python 维护工具/check_pptx.py 你的图.pptx</code> · 详见 <a href="README.md">README.md</a>
+</footer>
+</div>
+
+<!-- 大图查看 -->
+<div class="lightbox" id="lightbox">
+  <img id="lightbox-img" alt="">
+  <div class="lb-caption" id="lightbox-cap"></div>
+  <div class="lb-hint">点击任意位置或按 Esc 关闭</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"version":"2.1","generated":"2026-11-28","styles":[{"no":"式1","title":"单主干四工作流汇流图","freq":"出现频率最高的图式（约 40% 骨架大类的主力形态），跨年代 20 年最稳。","ascii":"                 ┌──────────────────────────┐\n                 │   根节点（研究对象/假说）  │\n                 └────────────┬─────────────┘\n          ┌──────────┬────────┴────────┬──────────┐\n          ▼          ▼                 ▼          ▼\n     [列头框1]   [列头框2]         [列头框3]   [列头框4]\n     细胞模型    分子机制           动物模型    临床数据\n          │          │                 │          │\n     [条目框]    [条目框]          [条目框]    [条目框]\n     WB/qPCR←   （方法挂箭头）      ××模型      样本收集\n          │          │                 │          │\n          └──────────┴────────┬────────┴──────────┘\n                       ═══母线═══（可标干预与时长）\n                              ▼\n                 ┏━━━━━━━━━━━━━━━━━━━━━━━━┓\n                 ┃  加粗结论框（一句话，与根呼应）┃\n                 ┗━━━━━━━━━━━━━━━━━━━━━━━━┛","points":["列数 3-5，超过 5 列先考虑合并或改横带式；","每列只放两级：列头框 + 条目框，条目框内用名词短语罗列；","检测方法（WB、qPCR）写在列内箭头旁，不另做框；","四线经一条母线汇入结论框——不要四条线各自斜插进结论框；","结论框加粗描边，句式统一\"明确/揭示/验证 X 对 Y 的作用及机制\"，与根节点首尾呼应。"],"benchmarks":[{"label":"图式图例/single_flow_9分_d016_rd_B.jpeg","file":"参考资料/图式图例/single_flow_9分_d016_rd_B.jpeg"},{"label":"图式图例/single_flow_9分_d034_rd_C.jpeg","file":"参考资料/图式图例/single_flow_9分_d034_rd_C.jpeg"}],"variants":"三列版（细胞/动物/临床）；五列版（+生物信息）。","warn":"支末不要各自加小结论框后就地终止——所有支必须汇到同一个总结论框。","special":false},{"no":"式2","title":"双轨互证闭环图","freq":"","ascii":"   [提出假说]                            [验证假说]\n       │                                      ▲\n   ┌───┴────┐                            ┌────┴───┐\n   │ 体内轨道 │                            │ 体外轨道 │\n   │ (虚线容器)│                            │ (虚线容器)│\n   │ ·建模    │                            │ ·细胞系  │\n   │ ·分组    │                            │ ·干预    │\n   └───┬────┘                            └────┬───┘\n       │检测框A                               │检测框B\n       └──────────────┬───────────────────────┘\n                      ▼\n              [共同结论框]","points":["两条轨道各用一个虚线容器收纳子任务（轨道即分组，不再加实线大框）；","各轨末端各设一个检测框（清单式罗列指标），再汇入同一结论；","首框\"基于…提出假说\"、末框\"验证本项目假说\"——闭环靠文字呼应完成，不要画回头箭头；","两轨内部组织方式保持一致（同级同规格），便于横向对照。"],"benchmarks":[{"label":"图式图例/single_flow_9分_d039_rd_C.png","file":"参考资料/图式图例/single_flow_9分_d039_rd_C.png"}],"variants":"配对设计版——实验侧/对照侧一分为二再合一（d021）；建模组/临床组双轨（d063 体内 TG/KO×Sham/MI 与体外 CFs 双臂并排）。","warn":"两轨汇合前不要提前交叉；检测框避免与分组框一一对应却无连线（高频反模式第 3 名）。","special":false},{"no":"式3","title":"九框极限压缩图","freq":"","ascii":" [模型建立] → [G1对照][G2低剂量][G3高剂量][G4阳性药] → [读出指标×3]\n                        │（每条分流箭头直接写给药方式与频次）\n                        ▼\n                  [统计分析] → [一句话结论]","points":["框数硬上限 9-12：模型 1 + 分组 4 + 读出 3 + 统计/结论 1-2；","方法全部挂箭头：尾静脉注射给药、定期测量、TUNEL 染色、micro-PET-CT 全写在箭头旁；","分组框等宽等高横排，读出框可纵列共享；","一条横向母线统一标注干预时长。"],"benchmarks":[{"label":"图式图例/single_flow_9分_d040_rd_C.png","file":"参考资料/图式图例/single_flow_9分_d040_rd_C.png"}],"variants":"","warn":"压缩靠\"方法挂箭头\"实现，不靠缩小字号；9 框塞不下的内容移到配套时间轴图（式 11）或正文。","special":false},{"no":"式4","title":"假设扇出四问图","freq":"","ascii":"            [白底根框：研究对象]\n                    │\n            [红色核心假设框]（全图唯一红色）\n        ┌───────┬───┴───┬───────┐\n        ▼       ▼       ▼       ▼\n    [问题1]   [问题2]  [问题3]  [问题4]\n    临床意义  生物学功能 表达机制  促癌机制\n    [回答列]  [回答列]  [回答列]  [回答列]\n     底部对齐   底部对齐   底部对齐   底部对齐","points":["红色假设框是全图唯一红色对象（\"红色只给一个对象\"原则的典型应用）；","问题列等宽扇出，列底严格对齐；","每列内部\"问题框 → 回答框\"两级，回答用条目式。"],"benchmarks":[{"label":"图式图例/single_flow_9分_d055_rd_D.jpeg","file":"参考资料/图式图例/single_flow_9分_d055_rd_D.jpeg"}],"variants":"","warn":"问题之间不要互相连线——它们是并列关系，不是流程关系。","special":false},{"no":"式5","title":"横带分层图","freq":"","ascii":" ┃带1标签┃ [分组容器A] [分组容器B]        ← 左缘竖排\"体内/体外\"\n ┃带2标签┃ [检测方法框] [检测方法框] …    ← 方法独立成带\n ┃带3标签┃ [指标列1][指标列2][指标列3]…  ← 五色指标维度列\n ┃带4标签┃ [机制链 A→B→C]\n          ▼\n     [结论框]","points":["每条横带一个研究层面（分组/方法/指标/机制），带间留明显空隙；","左缘竖排短标签（≤4 字）命名各带；右缘可加第二套标签形成双轴（左=研究动作\"优化/机制/效果\"，右=对象层级\"材料/细胞/动物\"，d064）；","指标维度可用 3-5 种低饱和色区分列（一色一类），机制链带保持单色；","带间连接线与所属带标签同色。"],"benchmarks":[{"label":"图式图例/vertical_bands_9分_d057_rd_D.png","file":"参考资料/图式图例/vertical_bands_9分_d057_rd_D.png"},{"label":"vertical_bands_9分_d064_rd_D.png","file":"参考资料/图式图例/vertical_bands_9分_d064_rd_D.png"},{"label":"vertical_bands_9分_d069_rd_D.png","file":"参考资料/图式图例/vertical_bands_9分_d069_rd_D.png"}],"variants":"","warn":"带标签竖排不超过 4 字；长正文严禁竖排（反模式第 1 名）。","special":false},{"no":"式6","title":"工作包横带图","freq":"","ascii":" ┌─┄工作一·材料制备┄┐ ┌─┄工作二·体外机制┄┐ ┌─┄工作三·体内修复┄┐\n ┆ （步骤框列）      ┆ ┆                ┆ ┆                 ┆\n ┆ [蓝灰粗横条归组]  ┆ ┆                ┆ ┆                 ┆\n └─┄┄┄┄┄┄┄┄┄┄┄┄┄┄┘ └─┄┄┄┄┄┄┄┄┄┄┄┄┘ └─┄┄┄┄┄┄┄┄┄┄┄┄┘\n              ▼ 汇入 [总体结论框]","points":["每个工作包一个虚线框，左上角红字/深色标题（\"工作一 ×××\"）；","包内用同色粗横条把一行检测框归成\"指标组\"，避免零散小框；","工作包之间不连线（并列），只在底部汇入共同结论。"],"benchmarks":[{"label":"图式图例/vertical_bands_9分_d059_rd_D.png","file":"参考资料/图式图例/vertical_bands_9分_d059_rd_D.png"}],"variants":"","warn":"工作包标题不要悬在两个包之间；包内层级不超过两层。","special":false},{"no":"式7","title":"三列表头路线图","freq":"","ascii":" ┌──────────┬───────────────────┬──────────────┐\n │ 研究步骤  │     研究内容        │   研究方法     │  ← 灰色表头行\n ├──────────┼───────────────────┼──────────────┤\n │▓阶段一框  │ ┌┄┄虚线容器┄┄┐    │  方法框        │\n │(颜色渐深) │ │ 内容组A→B   │ →  │  问卷调查       │\n │          │ └┄┄┄┄┄┄┄┄┄┄┘    │  潜在剖面分析   │\n │▓▓阶段二框 │ ┌┄┄┄┄┄┄┄┄┐      │  …            │\n │          │ │ 内容组C⇄D  │ →   │  纵向测量+GEE   │\n │▓▓▓阶段三框│ └┄┄┄┄┄┄┄┄┘      │  德尔菲法       │\n └──────────┴───────────────────┴──────────────┘","points":["顶部灰色表头行固定三列名（研究步骤/研究内容/研究方法）；","左列阶段框用同色系颜色渐深编码推进（浅橙→中橙→深橙）；","每阶段\"内容组+方法框\"用虚线容器横向对齐成行——评委逐行核对\"做什么-怎么做\"；","可加外侧\"产出轨\"：每阶段右缘接一个交付框（d061）。"],"benchmarks":[{"label":"图式图例/three_col_9分_d052_rd_D.png","file":"参考资料/图式图例/three_col_9分_d052_rd_D.png"},{"label":"three_col_8分_d061_rd_D.png","file":"参考资料/图式图例/three_col_8分_d061_rd_D.png"},{"label":"three_col_7分_d066_rd_D.png","file":"参考资料/图式图例/three_col_7分_d066_rd_D.png"}],"variants":"","warn":"三列是\"对应\"不是\"三步流程\"——左列不流向中列再流向右列；列宽约 1∶4~5∶1。","special":false},{"no":"式8","title":"设计矩阵压缩图","freq":"","ascii":"              │ 器官水平   │ 细胞水平    │ 分子水平\n ─────────────┼──────────┼───────────┼─────────\n 研究对象      │ 大鼠MSC   │ 原代细胞    │ 目标蛋白\n 模型          │ ××模型    │ 共培养      │ 敲低/过表达\n 分组          │ 4 组      │ 4 组        │ 3 处理\n 观察指标      │ 影像+力学  │ 功能+染色   │ WB/qPCR\n ─────────────┼──────────┴───────────┴─────────\n 研究目的      │ ████（高亮收束行）████","points":["行=设计维度（对象/层次/模型/复制方法/分组/指标/研究目的），列=研究水平（器官/细胞/分子）；","末行\"研究目的\"通栏高亮收束；","表格线极简（只留横线），文字左对齐；","列内条目与式 1 的检测清单写法一致，便于读者在两图间切换。"],"benchmarks":[{"label":"图式图例/grid_matrix_9分_d008_rd_A.png","file":"参考资料/图式图例/grid_matrix_9分_d008_rd_A.png"}],"variants":"","warn":"单元格文字不超过两行；不需要为了对齐硬填空格——填\"—\"。","special":false},{"no":"式9","title":"虚线容器四问拼版","freq":"","ascii":" ┌┄┄研究问题1┄┄┐   ┌┄┄研究问题2┄┄┐\n ┆ [小流程]     ┆   ┆ [小流程]     ┆\n └┄┄┄┄┄┄┄┄┄┄┘   └┄┄┄┄┄┄┄┄┄┄┘\n ┌┄┄研究问题3┄┄┐   ┌┄┄研究问题4┄┄┐\n ┆ [小流程]     ┆   ┆ [小流程]     ┆\n └┄┄┄┄┄┄┄┄┄┄┄┘   └┄┄┄┄┄┄┄┄┄┄┘","points":["四个同色（如淡蓝）虚线圆角容器 2×2 拼版，各以\"研究问题 1/2/3/4\"为标题；","每块内部是独立小流程（分支箭头上直接写干预，如\"转染 eIF3A siRNA\"）；","块间互不连线——评委按块打分；","适合研究内容天然切分为 3-4 个独立科学问题的项目。"],"benchmarks":[{"label":"图式图例/grid_matrix_9分_d028_rd_B.png","file":"参考资料/图式图例/grid_matrix_9分_d028_rd_B.png"}],"variants":"","warn":"块间强加箭头会破坏\"独立问题\"的语义；若问题间确有依赖，改用式 1。","special":false},{"no":"式10","title":"分组×时间表格图","freq":"","ascii":" 表1：Groups × Time\n 组别      │ 1d      │ 3d      │ 7d      │ 14d\n N组       │ MRI/IF  │ MRI/IF  │ …       │ 取材\n E组       │ …       │ …       │ …       │ …\n ─────────────────────────────────────────\n [FMT 操作卡通示意小图]（粪菌移植/注射/饲养图标）\n 表2：（第二实验的 Groups × Time，与表1同构）","points":["行=组别，列=时间点，格内列检测项目缩写；","表下紧贴缩写注释（反模式防范：缩写必须在图下注明）；","配一张操作卡通小图（动物/离心管图标）降低阅读负担；","同标书两个实验用完全同构的两张表，便于对照（d103/d104 实证）。"],"benchmarks":[{"label":"图式图例/grid_matrix_6分_d103_表格分组.png","file":"参考资料/图式图例/grid_matrix_6分_d103_表格分组.png"}],"variants":"","warn":"格内项目 ≤3 个缩写；时间点超过 5 个考虑改用式 11 时间轴。","special":false},{"no":"式11","title":"造模时间轴图","freq":"","ascii":" 0周    2周    4周    8周         12周\n ├──────●──────●──────//──────●──────▶\n        │建模   │给药    （断轴：略）  │取材\n        每日灌胃 ←（频次竖箭头）\n                            右下角：造模方案文献出处","points":["水平刻度轴 + 红点事件 + 频次竖箭头（标注\"每日灌胃\"）；","跨度大时用断轴符 // 截断中段；","右下角标文献出处（造模方案的依据）；","幼鼠/老龄鼠对比、多组成套时间轴可上下并列（d084/d086 实证）。"],"benchmarks":[{"label":"图式图例/vertical_bands_9分_d099_ex_D.png","file":"参考资料/图式图例/vertical_bands_9分_d099_ex_D.png"}],"variants":"","warn":"时间轴不要兼作总图——它只回答\"什么时候做什么\"。","special":false},{"no":"式12","title":"多面板阶段总图","freq":"","ascii":" ┏━厚描边圆角容器━┓ ┏━━━━━━━━━┓ ┏━━━━━━━━━┓\n ┃ 临床队列       ┃ ┃ 动物模型   ┃ ┃ 分子机制    ┃\n ┃ （内部再分组）  ┃ ┃           ┃ ┃ （功能扇出） ┃\n ┗━━━━━━━━━━━┛ ┗━━━━━━━━━┛ ┗━━━━━━━━━┛\n      │              │             │\n      └──────────────┼─────────────┘\n                     ▼\n        ◯图例：颜色=研究水平（椭圆图例行）","points":["多个厚描边圆角容器各承载一个研究水平/课题；","容器内可再嵌套分组框与功能扇出，但嵌套 ≤2 层；","底部必须有彩色椭圆图例，声明\"颜色=研究水平\"（d075 实证）；","课题间关系可用中央枢纽框扇入扇出（hub_spoke 变体，d053：四课题→中央枢纽→3 条产出，核心交付物红字）。"],"benchmarks":[{"label":"图式图例/other_多面板阶段_8分_d075.jpeg","file":"参考资料/图式图例/other_多面板阶段_8分_d075.jpeg"},{"label":"图式图例/other_双臂并排_8分_d063.png","file":"参考资料/图式图例/other_双臂并排_8分_d063.png"},{"label":"hub_spoke_7分_d053_rd_D.png","file":"参考资料/图式图例/hub_spoke_7分_d053_rd_D.png"}],"variants":"","warn":"面板超过 5 个时评委会失去主线——拆成\"总图+分图\"；没有图例的多色面板是硬伤。","special":false},{"no":"特殊","title":"环路图","freq":"","ascii":"","points":["组件首尾相接成环，箭头闭环","7 分。橙框容器打包\"因素清单\"与\"成分交换\"；只用于真有反馈循环的机制"],"benchmarks":[{"label":"other_环路图_7分_d029.jpeg","file":"参考资料/图式图例/other_环路图_7分_d029.jpeg"}],"variants":"","warn":"","special":true},{"no":"特殊","title":"纵向虚线通道图","freq":"","ascii":"","points":["几条彩色虚线纵贯全图，把顶部条件送到底部公共读出框","7 分。几十条交叉线的替代方案；每条虚线要图侧注明含义"],"benchmarks":[{"label":"other_纵向虚线通道_7分_d020.png","file":"参考资料/图式图例/other_纵向虚线通道_7分_d020.png"}],"variants":"","warn":"","special":true},{"no":"特殊","title":"泳道图","freq":"","ascii":"","points":["左侧阶段标签做行头，行内推进","7 分。微流控/多阶段操作流程适用"],"benchmarks":[{"label":"swimlane_7分_d042_rd_C.jpeg","file":"参考资料/图式图例/swimlane_7分_d042_rd_C.jpeg"}],"variants":"","warn":"","special":true},{"no":"特殊","title":"中心辐射图","freq":"","ascii":"","points":["中央枢纽框扇入扇出","7 分。课题间关系图适用"],"benchmarks":[{"label":"hub_spoke_7分_d053_rd_D.png","file":"参考资料/图式图例/hub_spoke_7分_d053_rd_D.png"}],"variants":"","warn":"","special":true},{"no":"特殊","title":"左导航面板图","freq":"","ascii":"","points":["左窄栏导航+右侧彩色面板","3 分反面教材：黑底、图标拥挤、行级颜色过花——验证了三栏式左栏应窄且素"],"benchmarks":[{"label":"left_nav_3分_d019.png","file":"参考资料/图式图例/left_nav_3分_d019_rd_B.png"}],"variants":"","warn":"","special":true},{"no":"特殊","title":"结果阵列图","freq":"","ascii":"","points":["行=组、列=时间点的结果占位阵列","4 分。作组织学结果呈现模板可用，作路线图太挤"],"benchmarks":[{"label":"grid_matrix_4分_d080.png","file":"参考资料/图式图例/grid_matrix_4分_d080_结果阵列.png"}],"variants":"","warn":"","special":true}],"palettes":[{"no":"P01","name":"人民币·真实数据奶白版","style":"奶白温润、克制凝练、默认认可。","use":"与生信分析主图统一视觉的标书技术路线图、论文总览图（默认首选）。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#CDD6DB","rgb":"205, 214, 219"},{"role":"主体节点浅底","hex":"#E4E9EA","rgb":"228, 233, 234"},{"role":"辅助 / 第二组浅底","hex":"#E0E8E3","rgb":"224, 232, 227"},{"role":"第三组浅底","hex":"#F0EADF","rgb":"240, 234, 223"},{"role":"少量重点浅底","hex":"#EBD6D6","rgb":"235, 214, 214"},{"role":"可选分区极浅底","hex":"#FDFDFB","rgb":"253, 253, 251"},{"role":"结构线 / 普通描边","hex":"#345366","rgb":"52, 83, 102"},{"role":"重点描边","hex":"#674C58","rgb":"103, 76, 88"}],"contrast":"文字 6.99:1 / 线 5.53:1 / 重点 5.17:1","bio":{"id":"rmb.paper_real","status":"已认可·本次实图","paper":"#FCFBF8","colors":["#466E8A","#B65F6A","#427B6A","#AF8953","#7C6C96","#818A58","#50888E","#8E6F55"],"diverging":["#466E8A","#F0E9D9","#B65F6A"],"sequential":["#D9E3D8","#92AEA0","#427B6A","#285046"]}},{"no":"P02","name":"人民币·蓝红","style":"稳重均衡、经典票面感、学术正统。","use":"国自然主技术路线、多组学整合研究框架。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#C2CDD5","rgb":"194, 205, 213"},{"role":"主体节点浅底","hex":"#E1E8EC","rgb":"225, 232, 236"},{"role":"辅助 / 第二组浅底","hex":"#E1EAE7","rgb":"225, 234, 231"},{"role":"第三组浅底","hex":"#F2ECE3","rgb":"242, 236, 227"},{"role":"少量重点浅底","hex":"#E2CCCF","rgb":"226, 204, 207"},{"role":"可选分区极浅底","hex":"#F6F8F9","rgb":"246, 248, 249"},{"role":"结构线 / 普通描边","hex":"#4B5C6A","rgb":"75, 92, 106"},{"role":"重点描边","hex":"#72575E","rgb":"114, 87, 94"}],"contrast":"文字 6.37:1 / 线 4.27:1 / 重点 4.01:1","bio":{"id":"rmb.blue_red","status":"已认可·人民币整组","paper":"#FCFBF8","colors":["#466E8A","#B65F6A","#427B6A","#AF8953","#7C6C96","#818A58","#50888E","#8E6F55"],"diverging":["#466E8A","#8EAABD","#EEEDE6","#D5A0A6","#B65F6A"],"sequential":["#D9E3D8","#92AEA0","#427B6A","#285046"]}},{"no":"P03","name":"人民币·青紫","style":"清雅沉静、玉青紫韵、层次分明。","use":"单细胞/空间转录组流程、肿瘤微环境与免疫研究。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#C1D1CC","rgb":"193, 209, 204"},{"role":"主体节点浅底","hex":"#E1EAE7","rgb":"225, 234, 231"},{"role":"辅助 / 第二组浅底","hex":"#F2ECE3","rgb":"242, 236, 227"},{"role":"第三组浅底","hex":"#F3E5E7","rgb":"243, 229, 231"},{"role":"少量重点浅底","hex":"#D3CFDA","rgb":"211, 207, 218"},{"role":"可选分区极浅底","hex":"#F6F8F8","rgb":"246, 248, 248"},{"role":"结构线 / 普通描边","hex":"#49615E","rgb":"73, 97, 94"},{"role":"重点描边","hex":"#5D5C6E","rgb":"93, 92, 110"}],"contrast":"文字 6.51:1 / 线 4.20:1 / 重点 4.12:1","bio":{"id":"rmb.jade_violet","status":"已认可·人民币整组","paper":"#FCFBF8","colors":["#427B6A","#7C6C96","#AF8953","#B65F6A","#466E8A","#818A58","#8E6F55","#50888E"],"diverging":["#7C6C96","#A79BB9","#EEEDE6","#D4B788","#AF8953"],"sequential":["#D9E3D8","#92AEA0","#427B6A","#285046"]}},{"no":"P04","name":"人民币·蓝赭","style":"理性厚重、冷暖克制、大项目质感。","use":"临床队列 + 机制验证双线研究、转化医学技术路线。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#C2CDD5","rgb":"194, 205, 213"},{"role":"主体节点浅底","hex":"#E1E8EC","rgb":"225, 232, 236"},{"role":"辅助 / 第二组浅底","hex":"#EBECE4","rgb":"235, 236, 228"},{"role":"第三组浅底","hex":"#EAE7EE","rgb":"234, 231, 238"},{"role":"少量重点浅底","hex":"#E1D7C9","rgb":"225, 215, 201"},{"role":"可选分区极浅底","hex":"#F6F8F9","rgb":"246, 248, 249"},{"role":"结构线 / 普通描边","hex":"#4B5C6A","rgb":"75, 92, 106"},{"role":"重点描边","hex":"#6F6656","rgb":"111, 102, 86"}],"contrast":"文字 6.37:1 / 线 4.27:1 / 重点 3.50:1","bio":{"id":"rmb.blue_ochre","status":"已认可·人民币整组","paper":"#FCFBF8","colors":["#466E8A","#AF8953","#818A58","#7C6C96","#B65F6A","#427B6A","#50888E","#8E6F55"],"diverging":["#466E8A","#8EAABD","#EEEDE6","#D4B788","#AF8953"],"sequential":["#D9E3D8","#92AEA0","#427B6A","#285046"]}},{"no":"P05","name":"人民币·朱绿","style":"温润醒目、朱砂映翠、主次鲜明。","use":"核心假说验证、表型筛选与药物干预路径。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#E1C9CC","rgb":"225, 201, 204"},{"role":"主体节点浅底","hex":"#F3E5E7","rgb":"243, 229, 231"},{"role":"辅助 / 第二组浅底","hex":"#F2ECE3","rgb":"242, 236, 227"},{"role":"第三组浅底","hex":"#EAE7EE","rgb":"234, 231, 238"},{"role":"少量重点浅底","hex":"#C4D3CF","rgb":"196, 211, 207"},{"role":"可选分区极浅底","hex":"#FBF7F8","rgb":"251, 247, 248"},{"role":"结构线 / 普通描边","hex":"#72575E","rgb":"114, 87, 94"},{"role":"重点描边","hex":"#49615E","rgb":"73, 97, 94"}],"contrast":"文字 6.59:1 / 线 4.14:1 / 重点 4.26:1","bio":{"id":"rmb.rose_jade","status":"已认可·人民币整组","paper":"#FCFBF8","colors":["#B65F6A","#427B6A","#AF8953","#7C6C96","#466E8A","#818A58","#50888E","#8E6F55"],"diverging":["#427B6A","#8EAD9E","#EEEDE6","#D5A0A6","#B65F6A"],"sequential":["#D9E3D8","#92AEA0","#427B6A","#285046"]}},{"no":"P06","name":"敦煌矿彩","style":"温雅矿石感、东方韵味、高辨识度。","use":"多组学机制探索、交叉学科技术路线图。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#C0CAD2","rgb":"192, 202, 210"},{"role":"主体节点浅底","hex":"#E0E6EB","rgb":"224, 230, 235"},{"role":"辅助 / 第二组浅底","hex":"#E3EAE8","rgb":"227, 234, 232"},{"role":"第三组浅底","hex":"#F4ECE1","rgb":"244, 236, 225"},{"role":"少量重点浅底","hex":"#E0CDCA","rgb":"224, 205, 202"},{"role":"可选分区极浅底","hex":"#F5F7F9","rgb":"245, 247, 249"},{"role":"结构线 / 普通描边","hex":"#485966","rgb":"72, 89, 102"},{"role":"重点描边","hex":"#6F5858","rgb":"111, 88, 88"}],"contrast":"文字 6.19:1 / 线 4.36:1 / 重点 3.93:1","bio":{"id":"new.mineral","status":"候选·本次新增","paper":"#FCFBF8","colors":["#3F647F","#AE6257","#4D7C70","#B98746","#85739D","#8B8A57","#5C9298","#92786B"],"diverging":["#3F647F","#9DACB2","#F1EBE0","#D2ABA0","#AE6257"],"sequential":["#D6D9CE","#8DA89C","#4D7C70","#3F6660"]}},{"no":"P07","name":"宋瓷丹砂","style":"素雅瓷青、温润丹砂、清贵高级。","use":"医学临床/基础双轨框架、高质量综述流程图。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#C5D2D1","rgb":"197, 210, 209"},{"role":"主体节点浅底","hex":"#E3EBEA","rgb":"227, 235, 234"},{"role":"辅助 / 第二组浅底","hex":"#F3EEE3","rgb":"243, 238, 227"},{"role":"第三组浅底","hex":"#E3E8EC","rgb":"227, 232, 236"},{"role":"少量重点浅底","hex":"#E2CECD","rgb":"226, 206, 205"},{"role":"可选分区极浅底","hex":"#F6F9F8","rgb":"246, 249, 248"},{"role":"结构线 / 普通描边","hex":"#4F6265","rgb":"79, 98, 101"},{"role":"重点描边","hex":"#725A5C","rgb":"114, 90, 92"}],"contrast":"文字 6.63:1 / 线 4.14:1 / 重点 4.06:1","bio":{"id":"new.porcelain","status":"候选·本次新增","paper":"#FCFBF8","colors":["#527F7C","#B66863","#B29350","#4E6E89","#8C6A82","#82885A","#777C9A","#A67D60"],"diverging":["#527F7C","#A5BAB4","#EFEFE6","#D4B0A8","#B66863"],"sequential":["#D5DDD7","#90ABA7","#527F7C","#426868"]}},{"no":"P08","name":"海军铜金","style":"硬朗理性、蓝铜质感、科技稳重。","use":"AI/生信算法流程、影像组学、工程医工交叉路线。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#C0C9D3","rgb":"192, 201, 211"},{"role":"主体节点浅底","hex":"#E0E6EB","rgb":"224, 230, 235"},{"role":"辅助 / 第二组浅底","hex":"#E4ECE9","rgb":"228, 236, 233"},{"role":"第三组浅底","hex":"#F1E6E9","rgb":"241, 230, 233"},{"role":"少量重点浅底","hex":"#E2D3C7","rgb":"226, 211, 199"},{"role":"可选分区极浅底","hex":"#F5F7F9","rgb":"245, 247, 249"},{"role":"结构线 / 普通描边","hex":"#485867","rgb":"72, 88, 103"},{"role":"重点描边","hex":"#716154","rgb":"113, 97, 84"}],"contrast":"文字 6.15:1 / 线 4.37:1 / 重点 3.54:1","bio":{"id":"new.navy_copper","status":"候选·本次新增","paper":"#FCFBF8","colors":["#3F6083","#B47A4E","#568677","#A56373","#796C98","#919260","#518B99","#967563"],"diverging":["#3F6083","#9DAAB6","#F1ECE3","#D4B69D","#B47A4E"],"sequential":["#D4D5D5","#8597A9","#3F6083","#36536C"]}},{"no":"P09","name":"松石葡紫","style":"清冽雅致、松石紫韵、现代科研。","use":"单细胞多组学、神经与免疫交叉研究。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#BDD2D4","rgb":"189, 210, 212"},{"role":"主体节点浅底","hex":"#DFEBEC","rgb":"223, 235, 236"},{"role":"辅助 / 第二组浅底","hex":"#F4EEE3","rgb":"244, 238, 227"},{"role":"第三组浅底","hex":"#F3E7E9","rgb":"243, 231, 233"},{"role":"少量重点浅底","hex":"#D6CBD7","rgb":"214, 203, 215"},{"role":"可选分区极浅底","hex":"#F5F9F9","rgb":"245, 249, 249"},{"role":"结构线 / 普通描边","hex":"#446268","rgb":"68, 98, 104"},{"role":"重点描边","hex":"#61566A","rgb":"97, 86, 106"}],"contrast":"文字 6.54:1 / 线 4.18:1 / 重点 4.38:1","bio":{"id":"new.turquoise_plum","status":"候选·本次新增","paper":"#FCFBF8","colors":["#347F87","#875D8A","#BA9650","#B76B73","#5679A0","#778751","#AC7C60","#757F89"],"diverging":["#347F87","#96BABB","#EDEFE9","#BDAABC","#875D8A"],"sequential":["#CEDDDC","#7CABAF","#347F87","#2E686F"]}},{"no":"P10","name":"赭金靛紫","style":"明度均衡、古雅端庄、文理兼融。","use":"中医药现代化、代谢组学、多阶段横带分层路线。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#DCD1BE","rgb":"220, 209, 190"},{"role":"主体节点浅底","hex":"#F0EADF","rgb":"240, 234, 223"},{"role":"辅助 / 第二组浅底","hex":"#E2EBE9","rgb":"226, 235, 233"},{"role":"第三组浅底","hex":"#F3E7E7","rgb":"243, 231, 231"},{"role":"少量重点浅底","hex":"#CDCDD8","rgb":"205, 205, 216"},{"role":"可选分区极浅底","hex":"#FAF8F5","rgb":"250, 248, 245"},{"role":"结构线 / 普通描边","hex":"#6B614D","rgb":"107, 97, 77"},{"role":"重点描边","hex":"#54596B","rgb":"84, 89, 107"}],"contrast":"文字 6.54:1 / 线 3.87:1 / 重点 4.41:1","bio":{"id":"new.ochre_indigo","status":"候选·本次新增","paper":"#FCFBF8","colors":["#A27C39","#62658F","#497F76","#B16967","#4E7993","#89915B","#92718A","#A27E68"],"diverging":["#A27C39","#CCB893","#F1EDE2","#AEADBB","#62658F"],"sequential":["#D9D7D6","#9A9BB0","#62658F","#4C5774"]}},{"no":"P11","name":"灰玫瑰橄榄","style":"低饱和复古、植物灰调、温柔克制。","use":"微生态/植物代谢、护理与人文医学、质性研究框架。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#DCC9D0","rgb":"220, 201, 208"},{"role":"主体节点浅底","hex":"#F1E6E9","rgb":"241, 230, 233"},{"role":"辅助 / 第二组浅底","hex":"#E3EBED","rgb":"227, 235, 237"},{"role":"第三组浅底","hex":"#F3ECE4","rgb":"243, 236, 228"},{"role":"少量重点浅底","hex":"#D4D7C9","rgb":"212, 215, 201"},{"role":"可选分区极浅底","hex":"#FAF7F8","rgb":"250, 247, 248"},{"role":"结构线 / 普通描边","hex":"#6C5863","rgb":"108, 88, 99"},{"role":"重点描边","hex":"#5E6656","rgb":"94, 102, 86"}],"contrast":"文字 6.53:1 / 线 4.14:1 / 重点 3.79:1","bio":{"id":"new.rose_olive","status":"候选·本次新增","paper":"#FCFBF8","colors":["#A56178","#7F8A53","#527F91","#B18B55","#786795","#5C8D82","#AA7663","#718494"],"diverging":["#A56178","#CDABB1","#F0ECE4","#BBBEA0","#7F8A53"],"sequential":["#DCDCCE","#ABB08D","#7F8A53","#5F6F4D"]}},{"no":"P12","name":"花青藤黄","style":"书画雅韵、花青明快、结构利落。","use":"假设扇出四问图、时间轴造模流程、多分支技术路线。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#C1C9D5","rgb":"193, 201, 213"},{"role":"主体节点浅底","hex":"#E1E5ED","rgb":"225, 229, 237"},{"role":"辅助 / 第二组浅底","hex":"#E2EBE8","rgb":"226, 235, 232"},{"role":"第三组浅底","hex":"#F4E8E6","rgb":"244, 232, 230"},{"role":"少量重点浅底","hex":"#E1DAC4","rgb":"225, 218, 196"},{"role":"可选分区极浅底","hex":"#F6F7F9","rgb":"246, 247, 249"},{"role":"结构线 / 普通描边","hex":"#4A576A","rgb":"74, 87, 106"},{"role":"重点描边","hex":"#706B51","rgb":"112, 107, 81"}],"contrast":"文字 6.18:1 / 线 4.40:1 / 重点 3.22:1","bio":{"id":"new.azurite_gamboge","status":"候选·本次新增","paper":"#FCFBF8","colors":["#445F8C","#B29743","#488370","#B96F60","#866C94","#739252","#4B8F99","#9A7962"],"diverging":["#445F8C","#9FABBB","#F0EEE4","#D3C598","#B29743"],"sequential":["#D4D7D7","#8897AF","#445F8C","#395372"]}},{"no":"P13","name":"青铜丁香","style":"古铜灰绿、丁香柔紫、沉静耐看。","use":"长期随访队列、多工作包横带分层、细胞/动物实验总览。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#CBD1CA","rgb":"203, 209, 202"},{"role":"主体节点浅底","hex":"#E6EAE6","rgb":"230, 234, 230"},{"role":"辅助 / 第二组浅底","hex":"#E2EAEE","rgb":"226, 234, 238"},{"role":"第三组浅底","hex":"#F3ECE2","rgb":"243, 236, 226"},{"role":"少量重点浅底","hex":"#DAD2DE","rgb":"218, 210, 222"},{"role":"可选分区极浅底","hex":"#F7F8F7","rgb":"247, 248, 247"},{"role":"结构线 / 普通描边","hex":"#55625C","rgb":"85, 98, 92"},{"role":"重点描边","hex":"#665F73","rgb":"102, 95, 115"}],"contrast":"文字 6.63:1 / 线 4.11:1 / 重点 3.92:1","bio":{"id":"new.bronze_lilac","status":"候选·本次新增","paper":"#FCFBF8","colors":["#657D64","#9576A5","#4C7B95","#B18A4B","#B16C78","#548C87","#8B8D59","#A17C69"],"diverging":["#657D64","#AEB9A8","#EEEEE5","#C4B6C7","#9576A5"],"sequential":["#D6DBD2","#9AA998","#657D64","#4E6658"]}},{"no":"P14","name":"群青赭橘","style":"对比明快、群青暖橘、重点鲜明。","use":"双轨互证闭环图、干湿实验结合路线图。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#BECBD9","rgb":"190, 203, 217"},{"role":"主体节点浅底","hex":"#DFE7EF","rgb":"223, 231, 239"},{"role":"辅助 / 第二组浅底","hex":"#E3EBE6","rgb":"227, 235, 230"},{"role":"第三组浅底","hex":"#F4E7E9","rgb":"244, 231, 233"},{"role":"少量重点浅底","hex":"#E8D6C1","rgb":"232, 214, 193"},{"role":"可选分区极浅底","hex":"#F5F7FA","rgb":"245, 247, 250"},{"role":"结构线 / 普通描边","hex":"#465A6E","rgb":"70, 90, 110"},{"role":"重点描边","hex":"#79644C","rgb":"121, 100, 76"}],"contrast":"文字 6.25:1 / 线 4.32:1 / 重点 3.40:1","bio":{"id":"xhs.ultramarine_ochre","status":"候选·已有参考","paper":"#FCFBF8","colors":["#3A6798","#CC8537","#4E8064","#B86A78","#725498","#3A9898","#8D983F","#9B7254"],"diverging":["#3A6798","#90A7BD","#EEEDE6","#DCB78B","#CC8537"],"sequential":["#D9E3D8","#92AEA0","#427B6A","#285046"]}},{"no":"P15","name":"暮山紫黛","style":"沉郁雅致、紫黛青绿、学理深厚。","use":"神经科学、表观遗传、高维组学分析流程。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#C8C7D5","rgb":"200, 199, 213"},{"role":"主体节点浅底","hex":"#E5E5ED","rgb":"229, 229, 237"},{"role":"辅助 / 第二组浅底","hex":"#F2EDE5","rgb":"242, 237, 229"},{"role":"第三组浅底","hex":"#F1E7EB","rgb":"241, 231, 235"},{"role":"少量重点浅底","hex":"#C8D5D2","rgb":"200, 213, 210"},{"role":"可选分区极浅底","hex":"#F7F7F9","rgb":"247, 247, 249"},{"role":"结构线 / 普通描边","hex":"#53556A","rgb":"83, 85, 106"},{"role":"重点描边","hex":"#4E6363","rgb":"78, 99, 99"}],"contrast":"文字 6.18:1 / 线 4.38:1 / 重点 3.83:1","bio":{"id":"xhs.dusk_violet","status":"候选·已有参考","paper":"#FCFBF8","colors":["#5D5A8C","#4F8177","#AD8D5E","#A96B7F","#537C9E","#8C975C","#8A679E","#8D6C59"],"diverging":["#5D5A8C","#A3A1B7","#EEEDE6","#9BB5AC","#4F8177"],"sequential":["#D9E3D8","#92AEA0","#427B6A","#285046"]}},{"no":"P16","name":"雾蓝莓紫","style":"清雾蓝调、莓果微红、优雅协调。","use":"肿瘤基础与临床转化、标志物筛选验证路线。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#C8CFDA","rgb":"200, 207, 218"},{"role":"主体节点浅底","hex":"#E5E9EF","rgb":"229, 233, 239"},{"role":"辅助 / 第二组浅底","hex":"#E6EDEC","rgb":"230, 237, 236"},{"role":"第三组浅底","hex":"#F0EEE3","rgb":"240, 238, 227"},{"role":"少量重点浅底","hex":"#E0CDD3","rgb":"224, 205, 211"},{"role":"可选分区极浅底","hex":"#F7F8FA","rgb":"247, 248, 250"},{"role":"结构线 / 普通描边","hex":"#525F70","rgb":"82, 95, 112"},{"role":"重点描边","hex":"#6F5964","rgb":"111, 89, 100"}],"contrast":"文字 6.57:1 / 线 4.15:1 / 重点 4.07:1","bio":{"id":"xhs.mist_blue_mulberry","status":"候选·已有参考","paper":"#FCFBF8","colors":["#5B759E","#AE6479","#608D88","#A49450","#815177","#41475A","#BD8A6E","#818F62"],"diverging":["#5B759E","#A2AFC1","#EEEDE6","#CDA6AD","#AE6479"],"sequential":["#D9E3D8","#92AEA0","#427B6A","#285046"]}},{"no":"P17","name":"苔青赤陶","style":"自然大地、苔青暖陶、沉实稳健。","use":"动物实验分组流程、肠道菌群与代谢机制路线。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#C5D1CB","rgb":"197, 209, 203"},{"role":"主体节点浅底","hex":"#E3EAE7","rgb":"227, 234, 231"},{"role":"辅助 / 第二组浅底","hex":"#F3EFE1","rgb":"243, 239, 225"},{"role":"第三组浅底","hex":"#EAE5E3","rgb":"234, 229, 227"},{"role":"少量重点浅底","hex":"#E6D1CE","rgb":"230, 209, 206"},{"role":"可选分区极浅底","hex":"#F6F8F7","rgb":"246, 248, 247"},{"role":"结构线 / 普通描边","hex":"#4F625D","rgb":"79, 98, 93"},{"role":"重点描边","hex":"#775E5D","rgb":"119, 94, 93"}],"contrast":"文字 6.56:1 / 线 4.13:1 / 重点 3.77:1","bio":{"id":"xhs.moss_terracotta","status":"候选·已有参考","paper":"#FCFBF8","colors":["#527D66","#C57266","#B39A46","#795B50","#4D92A4","#A87485","#87965D","#617C9B"],"diverging":["#527D66","#9DB3A3","#EEEDE6","#D9ADA3","#C57266"],"sequential":["#D9E3D8","#92AEA0","#427B6A","#285046"]}},{"no":"P18","name":"海松灰紫","style":"海松青碧、柔紫呼应、清爽灵动。","use":"空间组学、多模态数据整合、计算生物学流程。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#BDD2D5","rgb":"189, 210, 213"},{"role":"主体节点浅底","hex":"#DFEBED","rgb":"223, 235, 237"},{"role":"辅助 / 第二组浅底","hex":"#F2EDE4","rgb":"242, 237, 228"},{"role":"第三组浅底","hex":"#F2E6EA","rgb":"242, 230, 234"},{"role":"少量重点浅底","hex":"#D3D0DF","rgb":"211, 208, 223"},{"role":"可选分区极浅底","hex":"#F5F9F9","rgb":"245, 249, 249"},{"role":"结构线 / 普通描边","hex":"#45626A","rgb":"69, 98, 106"},{"role":"重点描边","hex":"#5D5C74","rgb":"93, 92, 116"}],"contrast":"文字 6.55:1 / 线 4.16:1 / 重点 4.11:1","bio":{"id":"xhs.sea_pine_lilac","status":"候选·已有参考","paper":"#FCFBF8","colors":["#357F8C","#7B6EA8","#B08C54","#AE657D","#4F85A6","#6B8A68","#975E88","#81854C"],"diverging":["#357F8C","#8EB4B7","#EEEDE6","#B2ABC6","#7B6EA8"],"sequential":["#D9E3D8","#92AEA0","#427B6A","#285046"]}},{"no":"P19","name":"论文多群色","style":"高区分度、顶刊多群、明快规范。","use":"三组以上并行分组、多面板课题集群总图（式 12）。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#BED1DF","rgb":"190, 209, 223"},{"role":"主体节点浅底","hex":"#DFEAF2","rgb":"223, 234, 242"},{"role":"辅助 / 第二组浅底","hex":"#EAE7F1","rgb":"234, 231, 241"},{"role":"第三组浅底","hex":"#E0EDE7","rgb":"224, 237, 231"},{"role":"少量重点浅底","hex":"#E3CBCA","rgb":"227, 203, 202"},{"role":"可选分区极浅底","hex":"#F5F8FB","rgb":"245, 248, 251"},{"role":"结构线 / 普通描边","hex":"#456276","rgb":"69, 98, 118"},{"role":"重点描边","hex":"#725658","rgb":"114, 86, 88"}],"contrast":"文字 6.56:1 / 线 4.10:1 / 重点 4.20:1","bio":{"id":"xhs.multiclass_paper","status":"候选·已有参考","paper":"#FCFBF8","colors":["#377DAD","#B75D57","#7C68A5","#3E8C6B","#BD9842","#A55C8B","#2E8D9F","#A46E4F"],"diverging":["#377DAD","#8FB3C8","#EEEDE6","#D1A29C","#B75D57"],"sequential":["#D9E3D8","#92AEA0","#427B6A","#285046"]}},{"no":"P20","name":"雾蓝纸白","style":"清淡、理性、纸面感。","use":"单主链技术路线、通用研究框架、项目说明。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#CFDEEA","rgb":"207, 222, 234"},{"role":"主体节点浅底","hex":"#E7EFF6","rgb":"231, 239, 246"},{"role":"辅助 / 第二组浅底","hex":"#F6F8FA","rgb":"246, 248, 250"},{"role":"少量重点浅底","hex":"#CFDEEA","rgb":"207, 222, 234"},{"role":"可选分区极浅底","hex":"#FAFCFD","rgb":"250, 252, 253"},{"role":"结构线 / 普通描边","hex":"#616B74","rgb":"97, 107, 116"},{"role":"重点描边","hex":"#616B74","rgb":"97, 107, 116"}],"contrast":"文字 7.50:1 / 线 3.96:1 / 重点 3.96:1"},{"no":"P21","name":"青瓷灰绿","style":"清雅、医学感、洁净。","use":"临床检验、组学流程、诊断路径。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#BAE1DA","rgb":"186, 225, 218"},{"role":"主体节点浅底","hex":"#DBF1ED","rgb":"219, 241, 237"},{"role":"辅助 / 第二组浅底","hex":"#EFF9EC","rgb":"239, 249, 236"},{"role":"第三组浅底","hex":"#EFF9EC","rgb":"239, 249, 236"},{"role":"少量重点浅底","hex":"#BAE1DA","rgb":"186, 225, 218"},{"role":"可选分区极浅底","hex":"#F8FCFC","rgb":"248, 252, 252"},{"role":"结构线 / 普通描边","hex":"#5A6D6E","rgb":"90, 109, 110"},{"role":"重点描边","hex":"#5A6D6E","rgb":"90, 109, 110"}],"contrast":"文字 7.30:1 / 线 3.87:1 / 重点 3.87:1"},{"no":"P22","name":"雾霭天蓝","style":"开阔、理性、信任。","use":"流行病学、队列研究路线。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#B3CEE1","rgb":"179, 206, 225"},{"role":"主体节点浅底","hex":"#D6E6F1","rgb":"214, 230, 241"},{"role":"辅助 / 第二组浅底","hex":"#E9F7FE","rgb":"233, 247, 254"},{"role":"第三组浅底","hex":"#E9F7FE","rgb":"233, 247, 254"},{"role":"少量重点浅底","hex":"#B3CEE1","rgb":"179, 206, 225"},{"role":"可选分区极浅底","hex":"#F7FAFC","rgb":"247, 250, 252"},{"role":"结构线 / 普通描边","hex":"#576671","rgb":"87, 102, 113"},{"role":"重点描边","hex":"#576671","rgb":"87, 102, 113"}],"contrast":"文字 6.30:1 / 线 3.62:1 / 重点 3.62:1"},{"no":"P23","name":"浅蓝奶杏","style":"柔和、冷暖平衡、友好。","use":"理论与实践、采集与应用、两条并行工作线。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#CFDEEA","rgb":"207, 222, 234"},{"role":"主体节点浅底","hex":"#E7EFF6","rgb":"231, 239, 246"},{"role":"辅助 / 第二组浅底","hex":"#FEEFE4","rgb":"254, 239, 228"},{"role":"少量重点浅底","hex":"#F8DECC","rgb":"248, 222, 204"},{"role":"可选分区极浅底","hex":"#FAFCFD","rgb":"250, 252, 253"},{"role":"结构线 / 普通描边","hex":"#616B74","rgb":"97, 107, 116"},{"role":"重点描边","hex":"#706B69","rgb":"112, 107, 105"}],"contrast":"文字 7.50:1 / 线 3.96:1 / 重点 3.83:1"},{"no":"P24","name":"玉绿浅米","style":"温润、整洁、稳妥。","use":"服务交接、评估实施、环境与空间项目。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#C2E2DF","rgb":"194, 226, 223"},{"role":"主体节点浅底","hex":"#DFF1F0","rgb":"223, 241, 240"},{"role":"辅助 / 第二组浅底","hex":"#F7F3EA","rgb":"247, 243, 234"},{"role":"少量重点浅底","hex":"#C2E2DF","rgb":"194, 226, 223"},{"role":"可选分区极浅底","hex":"#F9FCFC","rgb":"249, 252, 252"},{"role":"结构线 / 普通描边","hex":"#5D6D70","rgb":"93, 109, 112"},{"role":"重点描边","hex":"#5D6D70","rgb":"93, 109, 112"}],"contrast":"文字 7.48:1 / 线 3.92:1 / 重点 3.92:1"},{"no":"P25","name":"柔和三分组","style":"均衡、清楚、通用。","use":"三条并行路径、三类证据、部门协作与综合汇总。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#DDE2ED","rgb":"221, 226, 237"},{"role":"主体节点浅底","hex":"#EEF2F8","rgb":"238, 242, 248"},{"role":"辅助 / 第二组浅底","hex":"#E7F6EF","rgb":"231, 246, 239"},{"role":"第三组浅底","hex":"#FEEFE4","rgb":"254, 239, 228"},{"role":"少量重点浅底","hex":"#F8DECC","rgb":"248, 222, 204"},{"role":"可选分区极浅底","hex":"#FCFCFE","rgb":"252, 252, 254"},{"role":"结构线 / 普通描边","hex":"#666D75","rgb":"102, 109, 117"},{"role":"重点描边","hex":"#706B69","rgb":"112, 107, 105"}],"contrast":"文字 7.94:1 / 线 4.03:1 / 重点 4.05:1"},{"no":"P26","name":"藤萝浅紫","style":"安静、学理、含蓄。","use":"综述框架、机制通路整理、理论分析。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#D5D3E5","rgb":"213, 211, 229"},{"role":"主体节点浅底","hex":"#EAE9F3","rgb":"234, 233, 243"},{"role":"辅助 / 第二组浅底","hex":"#F4F2FF","rgb":"244, 242, 255"},{"role":"第三组浅底","hex":"#F4F2FF","rgb":"244, 242, 255"},{"role":"少量重点浅底","hex":"#D5D3E5","rgb":"213, 211, 229"},{"role":"可选分区极浅底","hex":"#FBFBFD","rgb":"251, 251, 253"},{"role":"结构线 / 普通描边","hex":"#646872","rgb":"100, 104, 114"},{"role":"重点描边","hex":"#646872","rgb":"100, 104, 114"}],"contrast":"文字 7.01:1 / 线 3.79:1 / 重点 3.79:1"},{"no":"P27","name":"陶土浅橘","style":"温暖、有行动感。","use":"干预路径、手术流程、急诊路径（式 7 的临床类配色）。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#F7B3AC","rgb":"247, 179, 172"},{"role":"主体节点浅底","hex":"#FED6D2","rgb":"254, 214, 210"},{"role":"辅助 / 第二组浅底","hex":"#FFF2E4","rgb":"255, 242, 228"},{"role":"第三组浅底","hex":"#FFF2E4","rgb":"255, 242, 228"},{"role":"少量重点浅底","hex":"#F7B3AC","rgb":"247, 179, 172"},{"role":"可选分区极浅底","hex":"#FFF7F7","rgb":"255, 247, 247"},{"role":"结构线 / 普通描边","hex":"#705C5D","rgb":"112, 92, 93"},{"role":"重点描边","hex":"#705C5D","rgb":"112, 92, 93"}],"contrast":"文字 5.89:1 / 线 3.55:1 / 重点 3.55:1"},{"no":"P28","name":"杏黄浅沙","style":"温暖、耐看、不喧宾。","use":"中医药、营养代谢类项目。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#F8D0A3","rgb":"248, 208, 163"},{"role":"主体节点浅底","hex":"#FEE7CD","rgb":"254, 231, 205"},{"role":"辅助 / 第二组浅底","hex":"#F7F3EA","rgb":"247, 243, 234"},{"role":"第三组浅底","hex":"#F7F3EA","rgb":"247, 243, 234"},{"role":"少量重点浅底","hex":"#F8D0A3","rgb":"248, 208, 163"},{"role":"可选分区极浅底","hex":"#FFFAF6","rgb":"255, 250, 246"},{"role":"结构线 / 普通描边","hex":"#70665A","rgb":"112, 102, 90"},{"role":"重点描边","hex":"#70665A","rgb":"112, 102, 90"}],"contrast":"文字 7.14:1 / 线 3.89:1 / 重点 3.89:1"},{"no":"P29","name":"冷灰石绿","style":"克制、清爽、稍带自然感。","use":"方法密集的三栏路线、工程流程、资源支撑关系。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#E9EDF1","rgb":"233, 237, 241"},{"role":"主体节点浅底","hex":"#F6F8FA","rgb":"246, 248, 250"},{"role":"辅助 / 第二组浅底","hex":"#E7F0E9","rgb":"231, 240, 233"},{"role":"少量重点浅底","hex":"#D0DFD3","rgb":"208, 223, 211"},{"role":"可选分区极浅底","hex":"#FDFEFE","rgb":"253, 254, 254"},{"role":"结构线 / 普通描边","hex":"#6B7176","rgb":"107, 113, 118"},{"role":"重点描边","hex":"#626C6B","rgb":"98, 108, 107"}],"contrast":"文字 7.45:1 / 线 3.57:1 / 重点 3.92:1"},{"no":"P30","name":"石墨浅灰","style":"中性、克制、商务。","use":"技术路线备选稿、内部评审版。","roles":[{"role":"阶段标题 / 结果浅底","hex":"#E4E4E4","rgb":"228, 228, 228"},{"role":"主体节点浅底","hex":"#F3F3F3","rgb":"243, 243, 243"},{"role":"辅助 / 第二组浅底","hex":"#F7F7F6","rgb":"247, 247, 246"},{"role":"第三组浅底","hex":"#F7F7F6","rgb":"247, 247, 246"},{"role":"少量重点浅底","hex":"#E4E4E4","rgb":"228, 228, 228"},{"role":"可选分区极浅底","hex":"#FDFDFD","rgb":"253, 253, 253"},{"role":"结构线 / 普通描边","hex":"#696E72","rgb":"105, 110, 114"},{"role":"重点描边","hex":"#696E72","rgb":"105, 110, 114"}],"contrast":"文字 8.11:1 / 线 4.05:1 / 重点 4.05:1"}],"categories":[{"letter":"G","name":"生信联动·人民币已认可","sub":"与生信分析 Harness 同源，标书主图与统计图视觉统一","items":[{"no":"P01","name":"人民币·真实数据奶白版","desc":"默认推荐，柔和奶白底与生信实图完全同源"},{"no":"P02","name":"人民币·蓝红","desc":"蓝主轴 + 朱红单点强调，白底适配最稳"},{"no":"P03","name":"人民币·青紫","desc":"玉青主链配紫灰重点，清雅有辨识度"},{"no":"P04","name":"人民币·蓝赭","desc":"灰蓝与赭金对照，冷静克制耐看"},{"no":"P05","name":"人民币·朱绿","desc":"柔和朱红作首尾呼应，玉青托底不刺眼"}]},{"letter":"H","name":"生信联动·东方矿彩与参考调和","sub":"与生信分析 Harness 14 套候选同步","items":[{"no":"P06","name":"敦煌矿彩","desc":"原创矿蓝赤陶主轴，青绿赭金分层清晰"},{"no":"P07","name":"宋瓷丹砂","desc":"原创灰青配丹砂，温润洁净显质感"},{"no":"P08","name":"海军铜金","desc":"原创中深蓝配铜金，理工医交叉首选"},{"no":"P09","name":"松石葡紫","desc":"原创松石青配葡紫，冷色高雅层次足"},{"no":"P10","name":"赭金靛紫","desc":"原创赭金配靛紫，温润端庄不易撞色"},{"no":"P11","name":"灰玫瑰橄榄","desc":"原创灰玫瑰配橄榄绿，柔和独特耐看"},{"no":"P12","name":"花青藤黄","desc":"原创花青配藤黄，经典青黄视觉利落"},{"no":"P13","name":"青铜丁香","desc":"原创青铜绿配丁香紫，安静克制高级"},{"no":"P14","name":"群青赭橘","desc":"群青主线配赭橘高亮，视觉张力恰当"},{"no":"P15","name":"暮山紫黛","desc":"暮山紫主轴配青黛，沉稳极具辨识度"},{"no":"P16","name":"雾蓝莓紫","desc":"雾蓝主干配莓红重点，清雅不失张力"},{"no":"P17","name":"苔青赤陶","desc":"苔青主线配赤陶强调，自然稳健耐看"},{"no":"P18","name":"海松灰紫","desc":"海松青配灰紫重点，通透灵动现代感强"},{"no":"P19","name":"论文多群色","desc":"顶刊多群高辨识色系，多分支不混淆"}]},{"letter":"A","name":"技术路线类","sub":"式 1–4：单主干汇流 / 双轨互证 / 极限压缩 / 假设扇出","items":[{"no":"P20","name":"雾蓝纸白","desc":"通用技术路线首选，清淡理性"},{"no":"P21","name":"青瓷灰绿","desc":"组学流程、医学感洁净"},{"no":"P22","name":"雾霭天蓝","desc":"队列研究、流行病学路线"}]},{"letter":"B","name":"实验分组类","sub":"式 10–11：分组表格 / 造模时间轴 / 双轨对照","items":[{"no":"P23","name":"浅蓝奶杏","desc":"冷暖双线对照、平行工作流"},{"no":"P24","name":"玉绿浅米","desc":"玉绿 / 浅米双组对比、评估流程"},{"no":"P25","name":"柔和三分组","desc":"灰蓝 / 薄荷 / 浅桃均衡三分组"}]},{"letter":"C","name":"临床-公卫-人文类","sub":"式 7：三列表头路线图；干预路径与学理综述","items":[{"no":"P26","name":"藤萝浅紫","desc":"神经科学、综述机制、学理分析"},{"no":"P27","name":"陶土浅橘","desc":"干预路径、手术/急诊流程（行动感）"},{"no":"P28","name":"杏黄浅沙","desc":"中医药、营养代谢、人文医学"}]},{"letter":"D","name":"通用中性类","sub":"内部评审、备选稿、方法密集型路线","items":[{"no":"P29","name":"冷灰石绿","desc":"冷灰配石绿呼吸感，方法密集路线"},{"no":"P30","name":"石墨浅灰","desc":"技术路线备选稿、内部评审版"}]}],"role_colors":[{"role":"激活分子 / 上调产物","hex":"#C8E6C9","rgb":"200, 230, 201","usage":"浅绿底（正向语义，仍需配箭头与文字）"},{"role":"抑制分子 / 下调产物","hex":"#FFCDD2","rgb":"255, 205, 210","usage":"浅红底（负向语义，唯一允许的红）"},{"role":"关键靶点 / 核心假设","hex":"#F8DECC","rgb":"248, 222, 204","usage":"浅橙底（\"红色只给一个对象\"的落点）"},{"role":"药物 / 外源干预","hex":"#D4D9EC","rgb":"212, 217, 236","usage":"浅靛底（区别于内源分子）"},{"role":"细胞 / 亚细胞结构","hex":"#E7EFF6","rgb":"231, 239, 246","usage":"浅蓝底（沿用 P20 主体浅底）"},{"role":"检测 / 读出指标","hex":"#FFF2AE","rgb":"255, 242, 174","usage":"浅黄底（读出层通用）"},{"role":"通路名称带 / 分区","hex":"#F2F2F2","rgb":"242, 242, 242","usage":"浅灰底（不参与角色编码）"}],"antipatterns":[{"rank":1,"name":"高窄框内一字一行竖排/逐字断行","freq":"6/8 批，全年代分布"},{"rank":2,"name":"黑底/深底图直接嵌入白底标书页（打印不可读、文字或连线整块丢失）","freq":"6/8 批，2011 后集中爆发"},{"rank":3,"name":"连线缺失/悬空无落点/分组到检测框映射不明","freq":"6/8 批"},{"rank":4,"name":"3D 渐变立体箭头、剪贴画图标、默认 SmartArt 质感","freq":"4/8 批，2020 后绝迹"},{"rank":5,"name":"整段协议文字/长句塞框、文字溢出截断","freq":"3/8 批"}],"insights":[{"title":"骨架照抄 d016/d034","body":"一个根节点 → 3-5 条平行支 → 每支\"列头框+条目框\"两级 → 一条母线 → 单个加粗结论框；支数不超过 5，全图控制在 9-12 框。结论框统一一句\"明确/揭示/验证…对…的影响\"，并与首框\"提出假说\"首尾呼应。"},{"title":"方法全部挂箭头，母线写时长","body":"节点只留名词短语——这是 6 个批次共同验证的省节点手段，能把图直接压缩到 9 框。"},{"title":"配色定角色、红色只给一个对象","body":"≤5 个低饱和色相，淡蓝=分组、橙=技术/检测、白=结果；图正下方紧跟缩写图例。"},{"title":"复杂设计改用矩阵，不硬画框图","body":"行=设计维度或组别、列=研究水平或时间点；造模另配一张刻度时间轴（红点事件+断轴符 //+频次竖箭头+右下角文献出处）。"},{"title":"交付前五项一票否决自查","body":"无黑底/深底截图、无竖排文字、每条连线有箭头且有落点、分组框与检测框逐一连线、无 3D 渐变与剪贴画；同标书多张图共用同一套框形与标签写法。"}],"eras":[{"era":"2003-2010","tools":"Word/PPT 默认图形，白底黑框直角矩形；竖排文字、大括弧汇流、真实实验图片直接嵌入当证据节点","density":"单图信息靠多框堆叠","color":"黑白为主，颜色仅强调；2008 年起冒出 3D 渐变/剪贴画"},{"era":"2011-2015","tools":"PowerPoint 形状时代：圆角矩形、虚线容器、空心块箭头、括弧","density":"两级\"列头+条目\"结构出现，但文字纪律最差（竖排、长句入框）","color":"首次按节点角色配色，尚无统一体系；黑底幻灯片配色混入"},{"era":"2016-2019","tools":"结构成熟、视觉朴素的过渡期：方法标签挂箭头、母线写时长普及，更早收口到一句结论","density":"节点更省（9 框讲完一个动物实验）","color":"黑白或双色圆角矩形、顶部横幅、用色克制"},{"era":"2020-2023","tools":"虚线圆角容器分层、彩色表头行、粗雪佛龙箭头、底部结论行、图下图例；彩色卡通图标（小鼠/肠段/离心管）入场；流程图+时间轴成套","density":"同层多组合并进单个容器，图幅反而收敛","color":"低饱和多色语义化（一色一类节点）；阶段同色连接线；3D 渐变绝迹"}]};
+
+/* ---------- 工具函数 ---------- */
+function escHtml(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function escAttr(t){return String(t||'').replace(/&/g,'&amp;').replace(/'/g,'&#39;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.innerHTML='✦ '+escHtml(msg);
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),1800);
+}
+function copyText(t, label){
+  const okMsg = label || '已复制到剪贴板';
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(t).then(()=>toast(okMsg),()=>fallbackCopy(t, okMsg));
+  }else{fallbackCopy(t, okMsg)}
+}
+function fallbackCopy(t, okMsg){
+  const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast(okMsg)}catch(e){toast('复制失败，请手动选择文本')}
+  document.body.removeChild(ta);
+}
+function copyHex(h, btn){
+  copyText(h, '已复制色值 '+h);
+  if(btn){
+    const old=btn.textContent;
+    btn.classList.add('copied');
+    btn.textContent='✓ '+h;
+    setTimeout(()=>{btn.classList.remove('copied');btn.textContent=old}, 950);
+  }
+}
+
+/* ---------- 鼠标追光高光（GPU 高效委托） ---------- */
+document.addEventListener('pointermove', e=>{
+  const el = e.target.closest('.spotlight');
+  if(!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, {passive:true});
+
+/* ---------- 浅色 / 深色主题切换（默认浅色白底） ---------- */
+const themeBtn = document.getElementById('btn-theme');
+const themeLabel = document.getElementById('theme-label');
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeLabel.textContent = t === 'dark' ? '☾ 深色' : '☀ 浅色';
+  try{localStorage.setItem('fc_harness_theme_v2', t)}catch(e){}
+}
+try{
+  const saved = localStorage.getItem('fc_harness_theme_v2');
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+}catch(e){
+  applyTheme('light');
+}
+themeBtn.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+/* ---------- 动效开关 ---------- */
+let animEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const animBtn = document.getElementById('btn-anim');
+const animLabel = document.getElementById('anim-label');
+function syncAnimState(){
+  document.body.classList.toggle('no-anim', !animEnabled);
+  animLabel.textContent = animEnabled ? '动效 ON' : '动效 OFF';
+}
+syncAnimState();
+animBtn.addEventListener('click', ()=>{
+  animEnabled = !animEnabled;
+  syncAnimState();
+});
+
+/* ---------- 背景星轨流线 Canvas ---------- */
+(function initBgCanvas(){
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let w=0, h=0, nodes=[], mouse={x:-999, y:-999};
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio||1, 1.5);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w*dpr; canvas.height = h*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count = Math.min(44, Math.max(20, Math.floor((w*h)/38000)));
+    nodes = Array.from({length:count}, ()=>({
+      x:Math.random()*w, y:Math.random()*h,
+      vx:(Math.random()-.5)*0.34, vy:(Math.random()-.5)*0.34,
+      r:Math.random()*1.8+1.1,
+      hue:[199,234,271,168][Math.floor(Math.random()*4)]
+    }));
+  }
+  window.addEventListener('resize', resize, {passive:true});
+  window.addEventListener('pointermove', e=>{mouse.x=e.clientX; mouse.y=e.clientY}, {passive:true});
+  resize();
+  function draw(){
+    if(animEnabled && !document.hidden){
+      ctx.clearRect(0,0,w,h);
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      for(let i=0;i<nodes.length;i++){
+        const n = nodes[i];
+        n.x += n.vx; n.y += n.vy;
+        if(n.x<0||n.x>w) n.vx*=-1;
+        if(n.y<0||n.y>h) n.vy*=-1;
+        // 与邻近节点形成微弱流程图连接线
+        for(let j=i+1;j<nodes.length;j++){
+          const m = nodes[j];
+          const dx = n.x-m.x, dy = n.y-m.y;
+          const dist = Math.hypot(dx, dy);
+          if(dist < 150){
+            ctx.strokeStyle = isLight
+              ? `rgba(37,99,235,${(1-dist/150)*0.18})`
+              : `rgba(56,189,248,${(1-dist/150)*0.20})`;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.stroke();
+          }
+        }
+        // 鼠标连线
+        const md = Math.hypot(n.x-mouse.x, n.y-mouse.y);
+        if(md < 170){
+          ctx.strokeStyle = isLight
+            ? `rgba(99,102,241,${(1-md/170)*0.35})`
+            : `rgba(129,140,248,${(1-md/170)*0.38})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();
+        }
+        ctx.fillStyle = isLight ? `hsla(${n.hue},75%,45%,0.55)` : `hsla(${n.hue},90%,70%,0.75)`;
+        ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fill();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- 悬浮胶囊导航与滑动指示器 ---------- */
+const navButtons = Array.from(document.querySelectorAll('#tabs button'));
+const navPill = document.getElementById('nav-pill');
+document.getElementById('nav-style-cnt').textContent = DATA.styles.length;
+document.getElementById('nav-pal-cnt').textContent = DATA.palettes.length;
+
+function moveNavPill(btn){
+  if(!btn) return;
+  navPill.style.width = btn.offsetWidth + 'px';
+  navPill.style.height = btn.offsetHeight + 'px';
+  navPill.style.transform = `translate3d(${btn.offsetLeft - 6}px, ${btn.offsetTop - 6}px, 0)`;
+}
+function activateTab(name){
+  const btn = document.querySelector('#tabs button[data-tab="'+name+'"]');
+  if(!btn) return;
+  navButtons.forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  moveNavPill(btn);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+navButtons.forEach(btn=>btn.addEventListener('click',()=>activateTab(btn.dataset.tab)));
+window.addEventListener('resize', ()=>moveNavPill(document.querySelector('#tabs button.active')));
+requestAnimationFrame(()=>moveNavPill(document.querySelector('#tabs button.active')));
+
+(function(){
+  const m = location.hash.match(/tab=(\w+)/);
+  if(m) setTimeout(()=>activateTab(m[1]), 40);
+})();
+
+/* ---------- 总览 KPI 滚动计数 + 生信联动速览 ---------- */
+const bioPalettes = DATA.palettes.filter(p=>p.bio);
+(function renderOverview(){
+  const stats = [
+    {num:DATA.styles.filter(s=>!s.special).length, suffix:' 种', label:'主图式骨架（+6 特殊）', icon:'❖', tab:'styles'},
+    {num:DATA.palettes.length, suffix:' 套', label:'W3C AA 分类配色方案', icon:'◐', tab:'palettes'},
+    {num:bioPalettes.length, suffix:' 套', label:'生信分析 Harness 同源同步', icon:'✦', tab:'palettes', bio:true},
+    {num:110, suffix:' 张', label:'国自然真实中标标书蒸馏', icon:'◈', tab:'pitfalls'},
+  ];
+  document.getElementById('stats').innerHTML = stats.map((s,idx)=>`
+    <div class="stat spotlight" onclick="${s.bio?'jumpToBioPalettes()':`activateTab('${s.tab}')`}">
+      <div class="stat-top">
+        <span class="stat-icon">${s.icon}</span>
+        <span class="stat-arrow">探索 →</span>
+      </div>
+      <b class="kpi-num" data-target="${s.num}" data-suffix="${s.suffix}">0${s.suffix}</b>
+      <span>${s.label}</span>
+    </div>`).join('');
+
+  // 数字平滑滚动计数
+  document.querySelectorAll('.kpi-num').forEach(el=>{
+    const target = +el.dataset.target, suffix = el.dataset.suffix || '';
+    const dur = 850, start = performance.now();
+    function tick(now){
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+
+  // 精选 4 套生信联动配色卡片
+  const featuredIds = ['P01','P06','P07','P08'];
+  const featured = featuredIds.map(no=>DATA.palettes.find(p=>p.no===no)).filter(Boolean);
+  document.getElementById('bio-featured').innerHTML = featured.map(p=>`
+    <div class="bio-mini-tile" onclick="applyPaletteToGenerator('${p.no}')">
+      <div class="bmt-head">
+        <span class="bmt-name">${p.no} ${escHtml(p.name)}</span>
+        ${p.no==='P01'?'<span class="badge gold">★ 默认认可</span>':'<span class="badge cyan">原创矿彩</span>'}
+      </div>
+      <div class="bio-mini-swatches">
+        ${p.bio.colors.map(c=>`<span style="background:${c}" title="${c}"></span>`).join('')}
+      </div>
+      <p>${escHtml(p.style)} · <code>${escHtml(p.bio.id)}</code></p>
+    </div>`).join('');
+})();
+
+function jumpToBioPalettes(){
+  curCat = 'G';
+  renderPalFilter();
+  renderPals();
+  activateTab('palettes');
+}
+
+/* ---------- 图式库 ---------- */
+let curStyleIdx = 0;
+let curFilter = 'all';
+let styleKeyword = '';
+let styleViewMode = 'svg'; // 'svg' | 'ascii'
+let stylePreviewPalNo = 'P01';
+const SKEL_QUICK_PALS = [
+  {no:'P01', label:'人民币奶白'},
+  {no:'P06', label:'敦煌矿彩'},
+  {no:'P07', label:'宋瓷丹砂'},
+  {no:'P08', label:'海军铜金'},
+  {no:'P20', label:'雾蓝纸白'},
+];
+
+function getPalByNo(no){
+  return DATA.palettes.find(p=>p.no===no) || DATA.palettes[0];
+}
+
+function setStyleViewMode(mode){
+  styleViewMode = mode;
+  renderStyleDetail();
+}
+
+function setStylePreviewPal(no){
+  stylePreviewPalNo = no;
+  styleViewMode = 'svg';
+  renderStyleDetail();
+}
+
+/* ---------- 18 种图式矢量骨架渲染引擎（联动任意配色） ---------- */
+function styleSkeletonSvg(styleIdx, p, uid){
+  const s = DATA.styles[styleIdx];
+  const cTitle = getRoleHex(p,'阶段标题',0);
+  const cBody  = getRoleHex(p,'主体',1);
+  const cAux   = getRoleHex(p,'辅助',2);
+  const cG3    = getRoleHex(p,'第三组',2);
+  const cFocus = getRoleHex(p,'少量重点',3);
+  const cZone  = getRoleHex(p,'可选分区',4);
+  const cLine  = getRoleHex(p,'结构线',5);
+  const cHLine = getRoleHex(p,'重点描边',6);
+  const ink    = '#374151';
+  const subInk = '#64748b';
+  const arrId  = `ska-${uid}`;
+  const arrHId = `skah-${uid}`;
+  const paperBg = p.no === 'P01' ? '#FCFBF8' : '#FFFFFF';
+
+  const box = (x,y,w,h,label,opt={})=>{
+    const fill = opt.fill || cBody;
+    const stroke = opt.stroke || cLine;
+    const sw = opt.sw || 1.35;
+    const rx = opt.rx !== undefined ? opt.rx : 7;
+    const bold = opt.bold ? 700 : 600;
+    const fs = opt.fs || 11.5;
+    const dash = opt.dash ? `stroke-dasharray="${opt.dash}"` : '';
+    const cx = x + w/2;
+    let textHtml = '';
+    if(opt.sub){
+      textHtml = `<text x="${cx}" y="${y + h/2 - 3}" text-anchor="middle" fill="${ink}" font-size="${fs}" font-weight="${bold}">${escHtml(label)}</text>
+                  <text x="${cx}" y="${y + h/2 + 11.5}" text-anchor="middle" fill="${subInk}" font-size="${Math.max(9.5, fs-1.6)}">${escHtml(opt.sub)}</text>`;
+    } else {
+      textHtml = `<text x="${cx}" y="${y + h/2 + 4}" text-anchor="middle" fill="${ink}" font-size="${fs}" font-weight="${bold}">${escHtml(label)}</text>`;
+    }
+    return `<g class="sk-node"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${dash}/>${textHtml}</g>`;
+  };
+
+  const zone = (x,y,w,h,label,opt={})=>{
+    const fill = opt.fill || cZone;
+    const stroke = opt.stroke || cLine;
+    const sw = opt.sw || 1.25;
+    const dash = opt.thick ? '' : 'stroke-dasharray="5 3.5"';
+    const tagW = Math.max(76, label.length * 11 + 18);
+    return `<g>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${opt.rx||10}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${dash}/>
+      ${label ? `<rect x="${x+10}" y="${y-9}" width="${tagW}" height="18" rx="9" fill="${opt.tagFill||cTitle}" stroke="${stroke}" stroke-width="1"/>
+      <text x="${x+10+tagW/2}" y="${y+3.5}" text-anchor="middle" fill="${ink}" font-size="10.2" font-weight="700">${escHtml(label)}</text>` : ''}
+    </g>`;
+  };
+
+  const arrow = (d, opt={})=>{
+    const stroke = opt.hi ? cHLine : (opt.stroke || cLine);
+    const sw = opt.sw || 1.5;
+    const dash = opt.dash ? `stroke-dasharray="${opt.dash}"` : '';
+    const mk = opt.noArrow ? '' : `marker-end="url(#${opt.hi?arrHId:arrId})"`;
+    const cls = opt.flow ? 'class="sk-flow"' : '';
+    return `<path ${cls} d="${d}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" ${dash} ${mk}/>`;
+  };
+
+  const note = (x,y,txt,opt={})=>`<text x="${x}" y="${y}" text-anchor="${opt.anchor||'middle'}" fill="${opt.color||subInk}" font-size="${opt.fs||10.2}" font-weight="${opt.bold?700:500}">${escHtml(txt)}</text>`;
+
+  let body = '';
+  let vb = '0 0 640 308';
+
+  switch(styleIdx){
+    case 0: { // 式1 单主干四工作流汇流图
+      body += box(190, 12, 260, 36, '根节点（研究对象 / 科学假说）', {fill:cTitle, sw:1.5, bold:true, fs:12});
+      body += arrow('M320 48 V68', {noArrow:true});
+      body += arrow('M90 68 H550', {noArrow:true});
+      const cols = [
+        {x:22,  h:'细胞模型',   item:'表型与功能验证', m:'← WB / qPCR', fill:cBody},
+        {x:176, h:'分子机制',   item:'互作与信号通路', m:'← Co-IP / ChIP', fill:cAux},
+        {x:330, h:'动物模型',   item:'体内造模与干预', m:'← 尾静脉给药', fill:cG3},
+        {x:484, h:'临床队列',   item:'组织芯片与随访', m:'← IHC / 生存分析', fill:cBody},
+      ];
+      cols.forEach(c=>{
+        const cx = c.x + 68;
+        body += arrow(`M${cx} 68 V84`);
+        body += box(c.x, 86, 136, 36, c.h, {fill:cTitle, bold:true, fs:11.5});
+        body += arrow(`M${cx} 122 V144`);
+        body += note(cx+6, 137, c.m, {anchor:'start', fs:9.3, color:cLine});
+        body += box(c.x, 146, 136, 40, c.item, {fill:c.fill, fs:11});
+        body += arrow(`M${cx} 186 V214`, {noArrow:true});
+      });
+      // 母线
+      body += `<line x1="90" y1="214" x2="550" y2="214" stroke="${cLine}" stroke-width="2.6" stroke-linecap="round"/>`;
+      body += `<rect x="236" y="204" width="168" height="20" rx="10" fill="${paperBg}" stroke="${cLine}" stroke-width="1"/>`;
+      body += note(320, 217.5, '母线（标注干预与时长）', {fs:10, color:ink, bold:true});
+      body += arrow('M320 224 V246', {hi:true, sw:1.8});
+      body += box(155, 248, 330, 44, '加粗结论框（一句话总结，与根节点呼应）', {fill:cFocus, stroke:cHLine, sw:2.2, bold:true, fs:12});
+      break;
+    }
+    case 1: { // 式2 双轨互证闭环图（首尾文字呼应闭环，不画回头箭头，两轨汇合前不交叉）
+      body += box(165, 12, 310, 36, '基于前期基础 · 提出科学假说', {fill:cTitle, sw:1.5, bold:true, fs:12});
+      body += arrow('M320 48 V64', {noArrow:true});
+      body += arrow('M162 64 H478', {noArrow:true});
+      body += arrow('M162 64 V76');
+      body += arrow('M478 64 V76');
+      body += zone(34, 80, 256, 128, '体内轨道（动物）', {fill:cZone});
+      body += box(56, 100, 212, 30, '动物造模与随机分组', {fill:cBody});
+      body += arrow('M162 130 V148');
+      body += note(170, 143, '← 组织学 / 影像学', {anchor:'start', fs:9.4, color:cLine});
+      body += box(56, 150, 212, 32, '体内干预与表型检测框 A', {fill:cAux});
+      body += zone(350, 80, 256, 128, '体外轨道（细胞）', {fill:cZone});
+      body += box(372, 100, 212, 30, '细胞系构建与干预分组', {fill:cG3});
+      body += arrow('M478 130 V148');
+      body += note(486, 143, '← WB / Co-IP / qPCR', {anchor:'start', fs:9.4, color:cLine});
+      body += box(372, 150, 212, 32, '分子通路与机制检测框 B', {fill:cBody});
+      body += arrow('M162 208 V228 H478 V208', {noArrow:true});
+      body += arrow('M320 228 V246', {hi:true, sw:1.8});
+      body += box(142, 248, 356, 44, '验证本项目科学假说 · 揭示共同机制结论', {fill:cFocus, stroke:cHLine, sw:2.1, bold:true, fs:11.8});
+      body += note(320, 304, '闭环靠首末框文字呼应完成 · 两轨汇合前不交叉 · 不画回头箭头', {fs:9.6, color:subInk});
+      break;
+    }
+    case 2: { // 式3 九框极限压缩图
+      vb = '0 0 640 278';
+      body += box(22, 86, 108, 48, '模型建立', {fill:cTitle, bold:true, sub:'统一基线'});
+      const gs = [
+        {y:20,  t:'G1 对照组', f:cBody},
+        {y:68,  t:'G2 低剂量', f:cAux},
+        {y:116, t:'G3 高剂量', f:cG3},
+        {y:164, t:'G4 阳性药', f:cFocus, s:cHLine, sw:1.7},
+      ];
+      gs.forEach(g=>{
+        const gy = g.y + 18;
+        body += arrow(`M130 110 H164 V${gy} H194`);
+        body += box(196, g.y, 128, 36, g.t, {fill:g.f, stroke:g.s||cLine, sw:g.sw||1.3});
+        body += arrow(`M324 ${gy} H368 V110 H396`);
+      });
+      body += note(164, 15, '箭头旁标给药方式/频次', {anchor:'start', fs:9.5, color:cLine});
+      body += box(398, 86, 122, 48, '读出指标 ×3', {fill:cTitle, bold:true, sub:'表型 · 病理 · 分子'});
+      body += arrow('M459 134 V212 H362');
+      body += box(202, 212, 156, 44, '统计分析与差异校验', {fill:cBody, bold:true});
+      body += arrow('M358 234 H414');
+      body += box(416, 212, 198, 44, '一句话核心结论', {fill:cFocus, stroke:cHLine, sw:2, bold:true});
+      body += note(108, 238, '全图严控 9 框 · 极简清爽', {fs:10, color:subInk});
+      break;
+    }
+    case 3: { // 式4 假设扇出四问图
+      body += box(200, 12, 240, 34, '研究对象 / 临床未解问题', {fill:'#FFFFFF', stroke:cLine, sw:1.4, bold:true});
+      body += arrow('M320 46 V64');
+      body += box(175, 66, 290, 40, '★ 核心科学假设（全图唯一重点色）', {fill:cFocus, stroke:cHLine, sw:2.1, bold:true, fs:12});
+      body += arrow('M320 106 V124', {noArrow:true});
+      body += arrow('M92 124 H548', {noArrow:true});
+      const qs = [
+        {x:24,  q:'问题 1 · 临床意义', a:'队列预后关联\n与诊断价值', f:cBody},
+        {x:176, q:'问题 2 · 生物功能', a:'增殖 / 迁移\n表型功能验证', f:cAux},
+        {x:328, q:'问题 3 · 表达机制', a:'上游转录 / 表观\n调控解析', f:cG3},
+        {x:480, q:'问题 4 · 作用机制', a:'下游靶标互作\n与通路回补', f:cBody},
+      ];
+      qs.forEach(item=>{
+        const cx = item.x + 68;
+        body += arrow(`M${cx} 124 V142`);
+        body += box(item.x, 144, 136, 36, item.q, {fill:cTitle, bold:true, fs:11});
+        body += arrow(`M${cx} 180 V198`);
+        const [l1, l2] = item.a.split('\n');
+        body += box(item.x, 200, 136, 62, l1, {fill:item.f, sub:l2, fs:11});
+      });
+      body += `<line x1="24" y1="278" x2="616" y2="278" stroke="${cLine}" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>`;
+      body += note(320, 294, '四列底部严格水平齐平（视觉秩序基准线）', {fs:10, color:subInk});
+      break;
+    }
+    case 4: { // 式5 横带分层图
+      const bands = [
+        {y:14,  h:48, tag:'带1 分组', bg:cZone, items:[{x:126,w:230,t:'体内实验分组容器（模型 + 干预）',f:cBody},{x:372,w:236,t:'体外细胞分组容器（敲低 / 过表达）',f:cAux}]},
+        {y:72,  h:46, tag:'带2 方法', bg:'#FFFFFF', items:[{x:126,w:152,t:'转录组 / 单细胞',f:cG3},{x:290,w:152,t:'WB / qPCR / IF',f:cBody},{x:454,w:154,t:'流式 / 组织染色',f:cAux}]},
+        {y:128, h:46, tag:'带3 指标', bg:cZone, items:[{x:126,w:112,t:'指标维 1',f:cBody},{x:246,w:112,t:'指标维 2',f:cAux},{x:366,w:112,t:'指标维 3',f:cG3},{x:486,w:122,t:'关键终点',f:cFocus,s:cHLine,sw:1.7}]},
+        {y:184, h:44, tag:'带4 机制', bg:'#FFFFFF', items:[{x:126,w:140,t:'上游因子 A',f:cTitle},{x:298,w:140,t:'关键效应 B',f:cBody},{x:470,w:138,t:'终末表型 C',f:cAux}]},
+      ];
+      bands.forEach((b, bi)=>{
+        body += `<rect x="20" y="${b.y}" width="600" height="${b.h}" rx="8" fill="${b.bg}" stroke="${cLine}" stroke-width="1" stroke-opacity="0.55"/>`;
+        body += box(24, b.y+4, 88, b.h-8, b.tag, {fill:cTitle, bold:true, fs:11, rx:6});
+        b.items.forEach(it=>{
+          body += box(it.x, b.y+7, it.w, b.h-14, it.t, {fill:it.f, stroke:it.s||cLine, sw:it.sw||1.2, fs:10.8});
+        });
+        if(bi===3){
+          body += arrow('M266 206 H294');
+          body += arrow('M438 206 H466');
+        }
+      });
+      body += arrow('M320 228 V248', {hi:true, sw:1.8});
+      body += box(175, 250, 290, 42, '统一机制结论与临床转化收束', {fill:cFocus, stroke:cHLine, sw:2, bold:true});
+      break;
+    }
+    case 5: { // 式6 工作包横带图
+      const pkgs = [
+        {x:22,  t:'工作一 · 材料制备', steps:['合成与表征','理化性质检测','稳定性评估'], f:cBody},
+        {x:226, t:'工作二 · 体外机制', steps:['细胞摄取与毒性','信号通路解析','功能回补验证'], f:cAux},
+        {x:430, t:'工作三 · 体内修复', steps:['动物模型构建','靶向递送干预','疗效与生物安全'], f:cG3},
+      ];
+      pkgs.forEach(pk=>{
+        const cx = pk.x + 94;
+        body += zone(pk.x, 22, 188, 198, pk.t, {fill:cZone});
+        body += `<rect x="${pk.x+14}" y="42" width="160" height="6" rx="3" fill="${cLine}" opacity="0.65"/>`;
+        pk.steps.forEach((st, si)=>{
+          const sy = 58 + si * 52;
+          body += box(pk.x+18, sy, 152, 34, st, {fill:pk.f, fs:11});
+          if(si<2) body += arrow(`M${cx} ${sy+34} V${sy+50}`);
+        });
+        body += arrow(`M${cx} 220 V240 H320 V252`, {noArrow:true});
+      });
+      body += arrow('M320 238 V252', {hi:true, sw:1.8});
+      body += box(165, 254, 310, 40, '三大工作包汇流 → 总体研究结论', {fill:cFocus, stroke:cHLine, sw:2, bold:true});
+      break;
+    }
+    case 6: { // 式7 三列表头路线图
+      // 表头
+      body += box(22, 14, 134, 34, '研究步骤', {fill:cTitle, bold:true});
+      body += box(164, 14, 270, 34, '研究内容', {fill:cTitle, bold:true});
+      body += box(442, 14, 176, 34, '研究方法', {fill:cTitle, bold:true});
+      const rows = [
+        {y:60,  st:'阶段一 · 现况调查', stF:cZone,  c1:'样本基线', c2:'特征分型', m:'问卷调查 / 潜在剖面', bi:false},
+        {y:140, st:'阶段二 · 纵向追踪', stF:cBody,  c1:'轨迹演变', c2:'影响因素', m:'纵向测量 + GEE 模型', bi:true},
+        {y:220, st:'阶段三 · 方案构建', stF:cTitle, c1:'策略初稿', c2:'专家共识', m:'德尔菲法 / 实证验证', bi:false},
+      ];
+      rows.forEach((r, ri)=>{
+        body += box(22, r.y+6, 134, 52, r.st, {fill:r.stF, bold:true, fs:11});
+        if(ri<2) body += arrow(`M89 ${r.y+58} V${r.y+84}`);
+        body += `<rect x="164" y="${r.y}" width="270" height="64" rx="9" fill="${cZone}" stroke="${cLine}" stroke-width="1.1" stroke-dasharray="4 3"/>`;
+        body += box(178, r.y+14, 102, 36, r.c1, {fill:cBody, fs:11});
+        body += box(318, r.y+14, 102, 36, r.c2, {fill:cAux, fs:11});
+        body += arrow(`M280 ${r.y+32} H314`);
+        if(r.bi) body += arrow(`M318 ${r.y+40} H284`, {dash:'3 2'});
+        body += arrow(`M434 ${r.y+32} H448`);
+        body += box(450, r.y+10, 168, 44, r.m, {fill:ri===2?cFocus:cG3, stroke:ri===2?cHLine:cLine, sw:ri===2?1.7:1.25, fs:10.8});
+      });
+      break;
+    }
+    case 7: { // 式8 设计矩阵压缩图
+      const cols = ['器官水平', '细胞水平', '分子水平'];
+      const rowLabels = ['研究对象', '模型构建', '实验分组', '观察指标'];
+      const cells = [
+        ['大鼠 / 临床组织', '原代靶细胞', '关键目标蛋白'],
+        ['体内造模干预', '共培养体系', '敲低 / 过表达'],
+        ['4 组对照', '4 组处理', '3 梯度干预'],
+        ['影像 + 生物力学', '表型 + 荧光染色', 'WB / qPCR / IP'],
+      ];
+      body += box(22, 16, 118, 34, '维度 \\ 水平', {fill:cZone, bold:true, fs:11});
+      cols.forEach((c, ci)=>{
+        body += box(148 + ci*158, 16, 150, 34, c, {fill:cTitle, bold:true, fs:11.5});
+      });
+      rowLabels.forEach((rl, ri)=>{
+        const ry = 58 + ri * 46;
+        body += box(22, ry, 118, 38, rl, {fill:cTitle, bold:true, fs:11});
+        cells[ri].forEach((txt, ci)=>{
+          const f = [cBody, cAux, cG3][ci];
+          body += box(148 + ci*158, ry, 150, 38, txt, {fill:f, fs:10.8});
+        });
+      });
+      body += box(22, 246, 118, 44, '研究目的', {fill:cFocus, stroke:cHLine, sw:1.8, bold:true});
+      body += box(148, 246, 466, 44, '★ 跨尺度收束：从分子机制到细胞表型与器官功能的完整因果链', {fill:cFocus, stroke:cHLine, sw:2, bold:true, fs:11.5});
+      break;
+    }
+    case 8: { // 式9 虚线容器四问拼版
+      const panels = [
+        {x:22,  y:20,  t:'研究问题 1 · 临床关联', s:['样本纳入','分型比对','预后评估'], f:cBody},
+        {x:330, y:20,  t:'研究问题 2 · 细胞功能', s:['表型构建','功能测定','关键表型'], f:cAux},
+        {x:22,  y:166, t:'研究问题 3 · 分子机制', s:['组学筛选','互作验证','通路确立'], f:cG3},
+        {x:330, y:166, t:'研究问题 4 · 体内转化', s:['动物模型','靶向干预','疗效复核'], f:cFocus, hi:true},
+      ];
+      panels.forEach(pn=>{
+        body += zone(pn.x, pn.y, 288, 124, pn.t, {fill:cZone, stroke:pn.hi?cHLine:cLine});
+        pn.s.forEach((st, i)=>{
+          const bx = pn.x + 16 + i * 88;
+          body += box(bx, pn.y+46, 78, 42, st, {fill:i===2&&pn.hi?cFocus:pn.f, stroke:i===2&&pn.hi?cHLine:cLine, sw:i===2&&pn.hi?1.7:1.25, fs:10.8});
+          if(i<2) body += arrow(`M${bx+78} ${pn.y+67} H${bx+86}`);
+        });
+        body += note(pn.x+144, pn.y+108, '独立闭环子流程 · 视觉对齐', {fs:9.5, color:subInk});
+      });
+      break;
+    }
+    case 9: { // 式10 分组×时间表格图
+      const drawTbl = (y0, title, g1, g2)=>{
+        body += note(24, y0-5, title, {anchor:'start', bold:true, color:ink, fs:11});
+        const hdr = ['组别', '1d', '3d', '7d', '14d'];
+        const xs = [22, 130, 250, 370, 490], ws = [104, 116, 116, 116, 126];
+        hdr.forEach((h,i)=> body += box(xs[i], y0, ws[i], 26, h, {fill:cTitle, bold:true, fs:10.5, rx:4}));
+        [g1, g2].forEach((row, ri)=>{
+          const ry = y0 + 29 + ri * 29;
+          row.forEach((val, ci)=>{
+            const isEnd = ci === 4;
+            body += box(xs[ci], ry, ws[ci], 26, val, {fill:ci===0?cZone:(isEnd?cFocus:cBody), stroke:isEnd?cHLine:cLine, sw:isEnd?1.5:1.1, fs:10.2, rx:4});
+          });
+        });
+      };
+      drawTbl(22, '表 1 · 实验一（Groups × Time）', ['N 正常组', 'MRI / IF', '行为学', '代谢检测', '取材留样'], ['E 干预组', 'MRI / IF', '行为学', '代谢检测', '取材留样']);
+      body += `<rect x="22" y="128" width="594" height="44" rx="10" fill="${cZone}" stroke="${cLine}" stroke-dasharray="5 3"/>`;
+      body += box(44, 136, 162, 28, '操作示意 · FMT / 给药', {fill:cAux, fs:10.5});
+      body += arrow('M206 150 H248');
+      body += box(250, 136, 152, 28, '周期饲养与监测', {fill:cG3, fs:10.5});
+      body += arrow('M402 150 H444');
+      body += box(446, 136, 152, 28, '终点多维评测', {fill:cFocus, stroke:cHLine, sw:1.5, fs:10.5});
+      drawTbl(198, '表 2 · 实验二（复核队列，同构排布）', ['Control', '基线评测', '中期采样', '功能测定', '终末取材'], ['Rescue', '基线评测', '中期采样', '功能测定', '终末取材']);
+      break;
+    }
+    case 10: { // 式11 造模时间轴图
+      vb = '0 0 640 264';
+      body += `<rect x="20" y="18" width="600" height="226" rx="12" fill="${cZone}" stroke="${cLine}" stroke-opacity="0.45"/>`;
+      // 主时间轴（含断轴 //）
+      body += `<line x1="48" y1="118" x2="344" y2="118" stroke="${cLine}" stroke-width="3" stroke-linecap="round"/>`;
+      body += `<line x1="376" y1="118" x2="578" y2="118" stroke="${cLine}" stroke-width="3" stroke-linecap="round" marker-end="url(#${arrId})"/>`;
+      // 断轴斜杠
+      body += `<path d="M350 108 L358 128 M362 108 L370 128" stroke="${cHLine}" stroke-width="2" stroke-linecap="round"/>`;
+      body += note(360, 146, '断轴省略', {fs:9.5, color:cHLine});
+      const pts = [
+        {x:72,  t:'0 周',  lab:'适应饲养', f:cBody,  top:true},
+        {x:184, t:'2 周',  lab:'造模启动', f:cTitle, top:true},
+        {x:294, t:'4 周',  lab:'分组给药', f:cAux,   top:true},
+        {x:446, t:'8 周',  lab:'中期评测', f:cG3,    top:true},
+        {x:546, t:'12 周', lab:'终点取材', f:cFocus, top:true, hi:true},
+      ];
+      pts.forEach(pt=>{
+        body += `<circle cx="${pt.x}" cy="118" r="6.5" fill="${pt.hi?cHLine:cLine}" stroke="#fff" stroke-width="2"/>`;
+        body += note(pt.x, 102, pt.t, {bold:true, color:ink, fs:11});
+        body += box(pt.x-44, 46, 88, 34, pt.lab, {fill:pt.f, stroke:pt.hi?cHLine:cLine, sw:pt.hi?1.8:1.3, fs:11});
+        body += arrow(`M${pt.x} 80 V110`, {noArrow:true, dash:'3 2'});
+      });
+      // 给药频次竖箭头标注
+      body += arrow('M294 176 V130', {hi:true, sw:1.6});
+      body += box(214, 178, 160, 32, '每日灌胃 / 尾静脉给药', {fill:cFocus, stroke:cHLine, sw:1.5, fs:10.5});
+      body += note(520, 224, '右下角注明：造模方案文献出处', {fs:10, color:subInk});
+      break;
+    }
+    case 11: { // 式12 多面板阶段总图
+      const panels = [
+        {x:22,  t:'面板 1 · 临床队列', subs:['病例 / 对照分组','预后标志物筛查'], f:cBody},
+        {x:226, t:'面板 2 · 动物模型', subs:['在体干预模型','表型与病理评估'], f:cAux},
+        {x:430, t:'面板 3 · 分子机制', subs:['靶标互作解析','功能扇出验证'], f:cG3},
+      ];
+      panels.forEach((pn, pi)=>{
+        const cx = pn.x + 94;
+        body += zone(pn.x, 22, 188, 182, pn.t, {fill:cZone, thick:true, sw:2.2, stroke:pi===2?cHLine:cLine});
+        body += box(pn.x+20, 54, 148, 42, pn.subs[0], {fill:pn.f, fs:11});
+        body += arrow(`M${cx} 96 V118`);
+        body += box(pn.x+20, 120, 148, 46, pn.subs[1], {fill:pi===2?cFocus:cTitle, stroke:pi===2?cHLine:cLine, sw:pi===2?1.6:1.2, fs:11});
+        body += arrow(`M${cx} 204 V230 H320 V242`, {noArrow:true});
+      });
+      body += arrow('M320 228 V244', {hi:true, sw:1.8});
+      body += `<rect x="118" y="248" width="404" height="40" rx="20" fill="${cZone}" stroke="${cLine}" stroke-width="1.3"/>`;
+      body += note(200, 272, '图例 · 颜色 = 研究水平：', {bold:true, color:ink, fs:10.8});
+      [{x:294,c:cBody,l:'临床'},{x:370,c:cAux,l:'动物'},{x:446,c:cFocus,l:'机制重点'}].forEach(lg=>{
+        body += `<rect x="${lg.x}" y="261" width="14" height="14" rx="4" fill="${lg.c}" stroke="${cLine}" stroke-width="1"/>`;
+        body += note(lg.x+20, 272, lg.l, {anchor:'start', color:ink, fs:10.5});
+      });
+      break;
+    }
+    case 12: { // 特殊1 环路图
+      body += box(175, 22, 130, 42, '上游刺激 / 触发', {fill:cTitle, bold:true});
+      body += box(330, 132, 130, 42, '信号级联放大', {fill:cBody});
+      body += box(175, 240, 130, 42, '效应分子释放', {fill:cAux});
+      body += box(24, 132, 130, 42, '正 / 负反馈调节', {fill:cFocus, stroke:cHLine, sw:1.8, bold:true});
+      body += arrow('M305 43 Q395 43 395 128', {flow:true, sw:1.8});
+      body += arrow('M395 174 Q395 261 309 261', {flow:true, sw:1.8});
+      body += arrow('M175 261 Q89 261 89 178', {flow:true, sw:1.8});
+      body += arrow('M89 132 Q89 43 171 43', {hi:true, flow:true, sw:1.9});
+      body += note(240, 156, '闭环反馈机制', {bold:true, color:cLine, fs:12});
+      body += zone(484, 58, 136, 186, '因素清单', {fill:cZone, stroke:cHLine});
+      body += box(498, 86, 108, 34, '代谢成分交换', {fill:cG3, fs:10.5});
+      body += box(498, 132, 108, 34, '关键调控因子', {fill:cBody, fs:10.5});
+      body += box(498, 178, 108, 34, '微环境线索', {fill:cAux, fs:10.5});
+      body += arrow('M484 153 H464', {dash:'4 3'});
+      break;
+    }
+    case 13: { // 特殊2 纵向虚线通道图
+      const ch = [
+        {x:40,  t:'条件通道 A', c:cLine,  f:cBody},
+        {x:184, t:'条件通道 B', c:cHLine, f:cFocus},
+        {x:328, t:'条件通道 C', c:'#0f766e', f:cAux},
+      ];
+      ch.forEach(item=>{
+        const cx = item.x + 62;
+        body += box(item.x, 16, 124, 38, item.t, {fill:item.f, stroke:item.c, sw:1.6, bold:true});
+        body += arrow(`M${cx} 54 V238`, {stroke:item.c, dash:'6 4', sw:2, flow:true});
+      });
+      body += box(36, 98, 420, 42, '中段处理层 1（统一实验平台，虚线无交叉直穿）', {fill:cZone, stroke:cLine, dash:'4 3'});
+      body += box(36, 164, 420, 42, '中段处理层 2（多时间点采样与干预）', {fill:cTitle, stroke:cLine});
+      body += box(36, 242, 420, 46, '底部公共读出与综合比对框', {fill:cFocus, stroke:cHLine, sw:2, bold:true});
+      body += zone(484, 44, 136, 210, '虚线通道图例', {fill:cZone});
+      ch.forEach((item, i)=>{
+        const ly = 90 + i * 48;
+        body += `<line x1="500" y1="${ly}" x2="544" y2="${ly}" stroke="${item.c}" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+        body += note(552, ly+4, item.t.slice(-3), {anchor:'start', color:ink, bold:true, fs:10.5});
+      });
+      body += note(552, 232, '替代复杂交叉线', {fs:9.5, color:subInk});
+      break;
+    }
+    case 14: { // 特殊3 泳道图
+      const lanes = [
+        {y:18,  t:'阶段 1\n准备', steps:['微流控芯片制备','样本预处理','质控建库'], f:cBody},
+        {y:112, t:'阶段 2\n反应', steps:['液滴包裹反应','温控孵育扩增','在线荧光分选'], f:cAux},
+        {y:206, t:'阶段 3\n输出', steps:['高通量测序','生信降维聚类','标志物验证'], f:cG3, lastHi:true},
+      ];
+      lanes.forEach((ln, li)=>{
+        body += `<rect x="20" y="${ln.y}" width="600" height="82" rx="10" fill="${li%2===0?cZone:'#FFFFFF'}" stroke="${cLine}" stroke-opacity="0.55"/>`;
+        const [t1, t2] = ln.t.split('\n');
+        body += box(26, ln.y+10, 76, 62, t1, {fill:cTitle, bold:true, sub:t2, fs:11});
+        ln.steps.forEach((st, si)=>{
+          const sx = 122 + si * 168;
+          const isLast = ln.lastHi && si === 2;
+          body += box(sx, ln.y+20, 138, 42, st, {fill:isLast?cFocus:ln.f, stroke:isLast?cHLine:cLine, sw:isLast?1.8:1.25, fs:11});
+          if(si<2) body += arrow(`M${sx+138} ${ln.y+41} H${sx+164}`);
+        });
+        if(li<2) body += arrow(`M527 ${ln.y+62} V${ln.y+88} H191 V${ln.y+110}`, {dash:'4 3'});
+      });
+      break;
+    }
+    case 15: { // 特殊4 中心辐射图
+      const spokes = [
+        {x:32,  y:24,  t:'子课题 1 · 队列', f:cBody},
+        {x:470, y:24,  t:'子课题 2 · 组学', f:cAux},
+        {x:22,  y:134, t:'子课题 3 · 机制', f:cG3},
+        {x:480, y:134, t:'子课题 4 · 动物', f:cBody},
+        {x:32,  y:244, t:'子课题 5 · 转化', f:cAux},
+        {x:470, y:244, t:'子课题 6 · 验证', f:cG3},
+      ];
+      spokes.forEach(sp=>{
+        const sx = sp.x + 68, sy = sp.y + 20;
+        const dx = sx < 320 ? sp.x + 136 : sp.x;
+        const tx = sx < 320 ? 236 : 404;
+        body += arrow(`M${tx} 154 L${dx} ${sy}`, {sw:1.5});
+        body += box(sp.x, sp.y, 136, 40, sp.t, {fill:sp.f, fs:11});
+      });
+      body += box(236, 114, 168, 80, '核心科学问题枢纽', {fill:cFocus, stroke:cHLine, sw:2.2, bold:true, sub:'多课题协同扇入 / 扇出', rx:14, fs:12});
+      break;
+    }
+    case 16: { // 特殊5 左导航面板图（规范示意 + 警示）
+      body += `<rect x="20" y="18" width="112" height="232" rx="10" fill="${cZone}" stroke="${cLine}" stroke-width="1.2"/>`;
+      body += note(76, 40, '素色窄导航栏', {bold:true, color:ink, fs:10.5});
+      ['模块一','模块二','模块三','模块四'].forEach((m,i)=>{
+        body += box(32, 54+i*46, 88, 34, m, {fill:i===0?cTitle:'#FFFFFF', fs:10.5});
+      });
+      [
+        {y:18,  t:'右侧面板 A · 临床基线与样本纳入', f:cBody},
+        {y:98,  t:'右侧面板 B · 核心机制验证与通路', f:cAux},
+        {y:178, t:'右侧面板 C · 动物药效与临床转化', f:cG3},
+      ].forEach(pn=>{
+        body += box(148, pn.y, 472, 70, pn.t, {fill:pn.f, sub:'保持白/浅底克制配色，避免行级高饱和撞色与黑底', fs:11.5});
+      });
+      body += box(20, 262, 600, 32, '⚠ 实证警示：左导航栏宜窄且素，严禁黑底截图与图标堆砌', {fill:cFocus, stroke:cHLine, sw:1.5, fs:10.8, bold:true});
+      break;
+    }
+    case 17: { // 特殊6 结果阵列图
+      const cols = ['Day 1', 'Day 3', 'Day 7', 'Day 14'];
+      const rows = ['G1 对照组', 'G2 模型组', 'G3 干预组'];
+      body += box(22, 16, 108, 32, '组别 \\ 时间', {fill:cZone, bold:true, fs:10.8});
+      cols.forEach((c,ci)=> body += box(138+ci*120, 16, 112, 32, c, {fill:cTitle, bold:true, fs:10.8}));
+      rows.forEach((r,ri)=>{
+        const ry = 56 + ri * 66;
+        body += box(22, ry, 108, 56, r, {fill:cTitle, bold:true, fs:10.8});
+        cols.forEach((c,ci)=>{
+          const isEnd = ri===2 && ci===3;
+          body += box(138+ci*120, ry, 112, 56, '显微 / 染色图位', {fill:isEnd?cFocus:[cBody,cAux,cG3][ri], stroke:isEnd?cHLine:cLine, dash:'4 3', sub:`${r.slice(0,2)} · ${c}`, fs:10});
+        });
+      });
+      body += note(320, 276, '适合组织学 / 免疫荧光结果占位阵列；作全局技术路线图易显拥挤', {fs:10.2, color:subInk});
+      break;
+    }
+  }
+
+  return `<div class="skel-stage">
+    <div class="skel-stage-bar">
+      <span>矢量骨架示意 · ${s.special?'特殊图式 ':s.no+' '}${escHtml(s.title)}</span>
+      <span style="font-family:Consolas,monospace">${p.no} ${escHtml(p.name)}</span>
+    </div>
+    <div class="skel-canvas" style="background:${paperBg}">
+      <svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escAttr(s.title)} 矢量骨架示意">
+        <defs>
+          <marker id="${arrId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="${cLine}"/>
+          </marker>
+          <marker id="${arrHId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="${cHLine}"/>
+          </marker>
+        </defs>
+        ${body}
+      </svg>
+    </div>
+  </div>`;
+}
+
+function getVisibleStyles(){
+  const kw = styleKeyword.trim().toLowerCase();
+  return DATA.styles.filter(s=>{
+    const fOk = curFilter==='all' || (curFilter==='main' ? !s.special : s.special);
+    if(!fOk) return false;
+    if(!kw) return true;
+    return (s.no+' '+s.title+' '+s.points.join(' ')+' '+s.variants).toLowerCase().includes(kw);
+  });
+}
+
+function renderStyles(filter){
+  if(filter !== undefined) curFilter = filter;
+  const list = document.getElementById('style-list');
+  const items = getVisibleStyles();
+  if(!items.length){
+    list.innerHTML = '<div class="empty-state" style="padding:24px">没有匹配的图式</div>';
+    return;
+  }
+  if(!items.some(s=>DATA.styles.indexOf(s)===curStyleIdx)){
+    curStyleIdx = DATA.styles.indexOf(items[0]);
+  }
+  list.innerHTML = items.map(s=>{
+    const tag = s.special?'<span class="tag special">特殊</span>':`<span class="tag">${s.no}</span>`;
+    const gi = DATA.styles.indexOf(s);
+    return `<div class="style-item ${gi===curStyleIdx?'active':''}" data-gi="${gi}" onclick="selectStyle(${gi})">
+      <h4><span>${escHtml(s.title)}</span> ${tag}</h4>
+      <p>${escHtml(s.points[0]||'')}</p>
+    </div>`;
+  }).join('');
+  renderStyleDetail();
+}
+
+function selectStyle(gi){ curStyleIdx = gi; renderStyles(); }
+
+function applyStyleToGenerator(gi){
+  styleSel.value = gi;
+  if(DATA.palettes.some(p=>p.no===stylePreviewPalNo)) palSel.value = stylePreviewPalNo;
+  refreshHints();
+  activateTab('generator');
+  toast('已载入图式与配色：'+DATA.styles[gi].title+' × '+stylePreviewPalNo);
+}
+
+function renderStyleDetail(){
+  const s = DATA.styles[curStyleIdx];
+  const p = getPalByNo(stylePreviewPalNo);
+  const box = document.getElementById('style-detail');
+  const bench = s.benchmarks.map(b=>`
+    <figure>
+      <img src="${b.file}" alt="${escAttr(b.label)}" loading="lazy" onclick="showLightbox(this.src, '${escAttr(b.label)}')">
+      <figcaption><span>${escHtml(b.label)}</span><span style="color:var(--accent)">点击放大 ↗</span></figcaption>
+    </figure>`).join('');
+  const showAscii = styleViewMode === 'ascii' && !!s.ascii;
+  const palButtons = SKEL_QUICK_PALS.map(qp=>{
+    const palObj = getPalByNo(qp.no);
+    const dotCol = getRoleHex(palObj,'结构线',5);
+    return `<button class="skel-pal-btn ${stylePreviewPalNo===qp.no && !showAscii?'active':''}" onclick="setStylePreviewPal('${qp.no}')" title="用 ${qp.no} ${qp.label} 预览骨架"><i style="background:${dotCol}"></i>${qp.label}</button>`;
+  }).join('');
+  const palSelect = `<select class="skel-pal-sel" aria-label="选择 30 套配色预览骨架" onchange="setStylePreviewPal(this.value)">${
+    DATA.palettes.map(pl=>`<option value="${pl.no}" ${pl.no===stylePreviewPalNo?'selected':''}>${pl.no} ${escHtml(pl.name)}</option>`).join('')
+  }</select>`;
+
+  box.innerHTML = `
+    <div class="detail-head">
+      <div>
+        <h2>${s.special?'':`<span style="color:var(--accent);font-family:Consolas,monospace;margin-right:8px">${s.no}</span>`}${escHtml(s.title)}</h2>
+      </div>
+      <button class="btn primary sm" onclick="applyStyleToGenerator(${curStyleIdx})">⚡ 载入指令生成器</button>
+    </div>
+    ${s.freq?`<div class="freq">📊 ${escHtml(s.freq)}</div>`:''}
+    ${s.benchmarks.length?`<h5>真实中标标书标杆实图</h5><div class="bench-row">${bench}</div>`:''}
+    <div class="skel-head">
+      <h5>骨架结构示意</h5>
+      <div class="skel-tools">
+        ${palButtons}
+        ${palSelect}
+        ${s.ascii ? `<div class="skel-seg">
+          <button class="${!showAscii?'active':''}" onclick="setStyleViewMode('svg')">矢量图式</button>
+          <button class="${showAscii?'active':''}" onclick="setStyleViewMode('ascii')">ASCII</button>
+        </div>` : ''}
+      </div>
+    </div>
+    ${showAscii ? `<div class="ascii-wrap">
+        <button class="ascii-copy" onclick="copyText(DATA.styles[${curStyleIdx}].ascii,'已复制 ASCII 结构图')">复制结构图</button>
+        <div class="ascii">${escHtml(s.ascii)}</div>
+      </div>` : styleSkeletonSvg(curStyleIdx, p, 'st'+curStyleIdx)}
+    <h5>画法要点</h5>
+    <ol>${s.points.map(pt=>`<li>${escHtml(pt)}</li>`).join('')}</ol>
+    ${s.variants?`<h5>常见变体</h5><p class="small muted">${escHtml(s.variants)}</p>`:''}
+    ${s.warn?`<div class="warnbox">⚠️ <b>避坑警示：</b>${escHtml(s.warn)}</div>`:''}
+  `;
+  box.style.animation='none'; void box.offsetWidth; box.style.animation='';
+}
+
+document.querySelectorAll('#style-filter .chip-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#style-filter .chip-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderStyles(b.dataset.f);
+  });
+});
+document.getElementById('style-search').addEventListener('input', e=>{
+  styleKeyword = e.target.value;
+  renderStyles();
+});
+renderStyles('all');
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.getElementById('lightbox').classList.remove('open');
+    return;
+  }
+  const sec = document.getElementById('tab-styles');
+  if(!sec.classList.contains('active')) return;
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();
+    const dir = e.key==='ArrowDown'?1:-1;
+    const visible = getVisibleStyles();
+    const pos = visible.indexOf(DATA.styles[curStyleIdx]);
+    const next = visible[(pos+dir+visible.length)%visible.length];
+    if(next) selectStyle(DATA.styles.indexOf(next));
+  }
+});
+
+/* Lightbox */
+const lb = document.getElementById('lightbox');
+lb.addEventListener('click', ()=>lb.classList.remove('open'));
+function showLightbox(src, label){
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = label || '';
+  lb.classList.add('open');
+}
+
+/* ---------- 配色库 Studio ---------- */
+let curCat = 'all';
+let palKeyword = '';
+let paperMode = 'white'; // 'white' | 'warm'
+
+document.getElementById('toggle-paper-white').addEventListener('click', ()=>{
+  paperMode = 'white';
+  document.documentElement.style.setProperty('--stage-bg', '#ffffff');
+  document.getElementById('toggle-paper-white').classList.add('on');
+  document.getElementById('toggle-paper-warm').classList.remove('on');
+});
+document.getElementById('toggle-paper-warm').addEventListener('click', ()=>{
+  paperMode = 'warm';
+  document.documentElement.style.setProperty('--stage-bg', '#FCFBF8');
+  document.getElementById('toggle-paper-warm').classList.add('on');
+  document.getElementById('toggle-paper-white').classList.remove('on');
+});
+
+function renderPalFilter(){
+  // 将生信联动 G / H 置前展示，便于快速筛选
+  const orderedCats = [
+    ...DATA.categories.filter(c=>c.letter==='G'||c.letter==='H'),
+    ...DATA.categories.filter(c=>c.letter!=='G'&&c.letter!=='H'),
+  ];
+  const tabs = [{id:'all', label:'全部', cnt:DATA.palettes.length, bio:false}].concat(
+    orderedCats.map(c=>({
+      id:c.letter,
+      label:(c.letter==='G'?'★ ':c.letter==='H'?'✦ ':'')+c.letter+' '+c.name,
+      cnt:c.items.length,
+      bio:c.letter==='G'||c.letter==='H'
+    }))
+  );
+  document.getElementById('pal-filter').innerHTML = tabs.map(t=>`
+    <button data-c="${t.id}" class="${t.id===curCat?'active':''} ${t.bio?'bio-tab':''}">
+      <span>${t.label}</span><span class="c-cnt">${t.cnt}</span>
+    </button>`).join('');
+  document.querySelectorAll('#pal-filter button').forEach(b=>{
+    b.addEventListener('click',()=>{curCat=b.dataset.c;renderPalFilter();renderPals();});
+  });
+}
+
+function getRoleHex(p, prefix, fallbackIdx=0){
+  const found = p.roles.find(r=>r.role.startsWith(prefix));
+  return found ? found.hex : (p.roles[fallbackIdx] || p.roles[0]).hex;
+}
+
+function roleKey(roleName){
+  if(roleName.startsWith('阶段标题')) return 'title';
+  if(roleName.startsWith('主体')) return 'body';
+  if(roleName.startsWith('辅助')) return 'aux';
+  if(roleName.startsWith('第三组')) return 'g3';
+  if(roleName.startsWith('少量重点')) return 'focus';
+  if(roleName.startsWith('可选分区')) return 'zone';
+  if(roleName.startsWith('结构线')) return 'line';
+  if(roleName.startsWith('重点描边')) return 'hline';
+  return 'other';
+}
+
+function miniFlowSvg(p, uid){
+  const cTitle = getRoleHex(p,'阶段标题',0);
+  const cBody  = getRoleHex(p,'主体',1);
+  const cAux   = getRoleHex(p,'辅助',2);
+  const cG3    = getRoleHex(p,'第三组',2);
+  const cFocus = getRoleHex(p,'少量重点',3);
+  const cZone  = getRoleHex(p,'可选分区',4);
+  const cLine  = getRoleHex(p,'结构线',5);
+  const cHLine = getRoleHex(p,'重点描边',6);
+  const bgOverride = (paperMode==='white' && p.no==='P01') ? `style="background:#FCFBF8"` : '';
+  return `<div class="stage-bezel">
+    <div class="stage-bar">
+      <span class="stage-dots"><i></i><i></i><i></i></span>
+      <span>LIVE FLOW · ${p.no}${p.bio?' · '+p.bio.id:''}</span>
+    </div>
+    <div class="mini-flow" ${bgOverride}>
+      <svg viewBox="0 0 340 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 分区极浅底 -->
+        <rect class="mf-node" data-rkey="zone" onmouseenter="hlRole('${uid}','zone')" onmouseleave="hlRole('${uid}',null)" x="8" y="40" width="324" height="68" rx="8" fill="${cZone}" stroke="${cLine}" stroke-opacity="0.52" stroke-dasharray="4 3" stroke-width="1"/>
+        <!-- 动态连线 -->
+        <path class="mini-flow-line" data-rkey="line" d="M170 29 V46 M170 46 H50 V54 M170 46 H130 V54 M170 46 H210 V54 M170 46 H290 V54" stroke="${cLine}" stroke-width="1.35" stroke-linecap="round"/>
+        <path class="mini-flow-line" data-rkey="line" d="M50 88 V99 H170 V118 M130 88 V99 M210 88 V99 M290 88 V99 H170" stroke="${cLine}" stroke-width="1.35" stroke-linecap="round"/>
+        <!-- 阶段标题 -->
+        <g class="mf-node" data-rkey="title" onmouseenter="hlRole('${uid}','title')" onmouseleave="hlRole('${uid}',null)">
+          <rect x="92" y="5" width="156" height="25" rx="6" fill="${cTitle}" stroke="${cLine}" stroke-width="1.2"/>
+          <text x="170" y="21.5" text-anchor="middle" fill="#374151" font-size="11" font-weight="700">阶段标题 / 科学假设</text>
+        </g>
+        <!-- 主体节点 -->
+        <g class="mf-node" data-rkey="body" onmouseenter="hlRole('${uid}','body')" onmouseleave="hlRole('${uid}',null)">
+          <rect x="16" y="54" width="68" height="34" rx="6" fill="${cBody}" stroke="${cLine}" stroke-width="1.15"/>
+          <text x="50" y="75" text-anchor="middle" fill="#374151" font-size="10.2" font-weight="600">主体 A</text>
+        </g>
+        <!-- 辅助 / 第二组 -->
+        <g class="mf-node" data-rkey="aux" onmouseenter="hlRole('${uid}','aux')" onmouseleave="hlRole('${uid}',null)">
+          <rect x="96" y="54" width="68" height="34" rx="6" fill="${cAux}" stroke="${cLine}" stroke-width="1.15"/>
+          <text x="130" y="75" text-anchor="middle" fill="#374151" font-size="10.2" font-weight="600">第二组 B</text>
+        </g>
+        <!-- 第三组 -->
+        <g class="mf-node" data-rkey="g3" onmouseenter="hlRole('${uid}','g3')" onmouseleave="hlRole('${uid}',null)">
+          <rect x="176" y="54" width="68" height="34" rx="6" fill="${cG3}" stroke="${cLine}" stroke-width="1.15"/>
+          <text x="210" y="75" text-anchor="middle" fill="#374151" font-size="10.2" font-weight="600">第三组 C</text>
+        </g>
+        <!-- 少量重点 + 重点描边 -->
+        <g class="mf-node" data-rkey="focus" onmouseenter="hlRole('${uid}','focus')" onmouseleave="hlRole('${uid}',null)">
+          <rect x="256" y="54" width="68" height="34" rx="6" fill="${cFocus}" stroke="${cHLine}" stroke-width="1.75"/>
+          <text x="290" y="75" text-anchor="middle" fill="#374151" font-size="10.2" font-weight="700">★ 重点</text>
+        </g>
+        <!-- 结论框 -->
+        <g class="mf-node" data-rkey="hline" onmouseenter="hlRole('${uid}','hline')" onmouseleave="hlRole('${uid}',null)">
+          <rect x="84" y="120" width="172" height="28" rx="6" fill="${cTitle}" stroke="${cHLine}" stroke-width="1.8"/>
+          <text x="170" y="138" text-anchor="middle" fill="#374151" font-size="11" font-weight="700">机制结论 · 转化验证</text>
+        </g>
+      </svg>
+    </div>
+  </div>`;
+}
+
+function hlRole(uid, rkey){
+  const card = document.getElementById(uid);
+  if(!card) return;
+  card.querySelectorAll('tr[data-rkey]').forEach(tr=>{
+    tr.classList.toggle('hl', !!rkey && tr.dataset.rkey === rkey);
+  });
+  card.querySelectorAll('.mf-node[data-rkey]').forEach(g=>{
+    const match = !!rkey && (g.dataset.rkey === rkey || (rkey==='title' && g.dataset.rkey==='hline'));
+    g.classList.toggle('hl', match);
+  });
+}
+
+function bioBridgeHtml(bio){
+  if(!bio) return '';
+  const divGrad = `linear-gradient(90deg, ${bio.diverging.join(', ')})`;
+  const seqGrad = `linear-gradient(90deg, ${bio.sequential.join(', ')})`;
+  return `<div class="bio-bridge">
+    <div class="bio-bridge-head">
+      <span>生信同源 8 色原色带（点击复制）</span>
+      <code>${escHtml(bio.id)}</code>
+    </div>
+    <div class="bio-swatches">
+      ${bio.colors.map(c=>`<div class="bio-sw" style="background:${c}" data-hex="${c}" onclick="copyHex('${c}')"></div>`).join('')}
+    </div>
+    <div class="bio-grad-row">
+      <div class="bio-grad-item">
+        <span>双向热图 Diverging</span>
+        <div class="bio-grad-bar" style="background:${divGrad}"></div>
+      </div>
+      <div class="bio-grad-item">
+        <span>顺序色阶 Sequential</span>
+        <div class="bio-grad-bar" style="background:${seqGrad}"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function applyPaletteToGenerator(no){
+  palSel.value = no;
+  refreshHints();
+  activateTab('generator');
+  const p = DATA.palettes.find(x=>x.no===no);
+  if(p) toast('已载入配色：'+p.no+' '+p.name);
+}
+
+function renderPals(){
+  let list = curCat==='all'
+    ? [...DATA.palettes.filter(p=>p.bio), ...DATA.palettes.filter(p=>!p.bio)]
+    : DATA.palettes.filter(p=>{
+        const cat = DATA.categories.find(c=>c.letter===curCat);
+        return cat && cat.items.some(i=>i.no===p.no);
+      });
+  const kw = palKeyword.trim().toLowerCase();
+  if(kw){
+    list = list.filter(p=>(
+      p.no+' '+p.name+' '+p.style+' '+p.use+' '+(p.bio?p.bio.id+' '+p.bio.status:'')
+    ).toLowerCase().includes(kw));
+  }
+  document.getElementById('pal-summary').textContent =
+    `当前显示 ${list.length} / ${DATA.palettes.length} 套配色方案 · 悬停流程图节点可联动高亮下方角色色，点击 HEX 一键复制`;
+
+  const grid = document.getElementById('pal-grid');
+  if(!list.length){
+    grid.innerHTML = '<div class="empty-state">没有找到匹配的配色方案，换个关键词试试</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map((p, idx)=>{
+    const uid = 'pal-card-' + p.no;
+    const isApproved = p.bio && p.bio.status.includes('已认可');
+    const isBioNew = p.bio && p.bio.id.startsWith('new.');
+    const badge = isApproved
+      ? (p.no==='P01' ? '<span class="badge gold">★ 默认认可</span>' : '<span class="badge gold">★ 人民币已认可</span>')
+      : (isBioNew ? '<span class="badge cyan">✦ 生信原创矿彩</span>'
+        : (p.bio ? '<span class="badge cyan">生信参考调和</span>' : ''));
+    return `<div class="pal-card spotlight ${isApproved?'is-approved':''}" id="${uid}" style="animation-delay:${Math.min(idx*24, 360)}ms">
+      <div class="pal-head">
+        <div>
+          <div class="pal-title-row">
+            <h4><span class="pno">${p.no}</span>${escHtml(p.name)}</h4>
+            ${badge}
+          </div>
+          <div class="meta">${escHtml(p.style)} · ${escHtml(p.use)}</div>
+        </div>
+        <button class="use-pal-btn" onclick="applyPaletteToGenerator('${p.no}')">载入生成器 →</button>
+      </div>
+      ${miniFlowSvg(p, uid)}
+      ${bioBridgeHtml(p.bio)}
+      <table class="role-table">${p.roles.map(r=>{
+        const rk = roleKey(r.role);
+        return `<tr data-rkey="${rk}" onmouseenter="hlRole('${uid}','${rk}')" onmouseleave="hlRole('${uid}',null)">
+          <td style="white-space:nowrap">${escHtml(r.role)}</td>
+          <td style="text-align:right;white-space:nowrap">
+            <span class="sw" style="background:${r.hex}"></span>
+            <button class="hexbtn" onclick="copyHex('${r.hex}',this)">${r.hex}</button>
+          </td>
+        </tr>`;
+      }).join('')}
+      </table>
+      ${p.contrast?`<div class="contrast"><span>✓ W3C AA 通过</span><span style="font-family:Consolas,monospace">${escHtml(p.contrast)}</span></div>`:''}
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('pal-search').addEventListener('input', e=>{
+  palKeyword = e.target.value;
+  renderPals();
+});
+renderPalFilter();
+renderPals();
+
+/* 机制角色色渲染 */
+document.getElementById('role-grid').innerHTML = DATA.role_colors.map(r=>`
+  <div class="role-chip-card">
+    <div class="role-swatch-lg" style="background:${r.hex}"></div>
+    <div class="role-chip-body">
+      <h5><span>${escHtml(r.role)}</span><button class="hexbtn" onclick="copyHex('${r.hex}',this)">${r.hex}</button></h5>
+      <p>${escHtml(r.usage)}</p>
+    </div>
+  </div>`).join('');
+
+/* ---------- 指令生成器 ---------- */
+const styleSel = document.getElementById('g-style');
+DATA.styles.forEach((s,i)=>{
+  const o = document.createElement('option');
+  o.value = i;
+  o.textContent = (s.special?'[特殊] ':s.no+' ')+s.title;
+  styleSel.appendChild(o);
+});
+
+const palSel = document.getElementById('g-pal');
+const palGroups = [
+  {label:'★ 生信联动 · 人民币已认可（P01–P05，默认推荐）', list:DATA.palettes.filter(p=>p.bio && p.bio.status.includes('已认可'))},
+  {label:'✦ 生信联动 · 东方矿彩与参考调和（P06–P19）', list:DATA.palettes.filter(p=>p.bio && !p.bio.status.includes('已认可'))},
+  {label:'精选基础柔和体系（P20–P30）', list:DATA.palettes.filter(p=>!p.bio)},
+];
+palGroups.forEach(g=>{
+  const og = document.createElement('optgroup');
+  og.label = g.label;
+  g.list.forEach(p=>{
+    const o = document.createElement('option');
+    o.value = p.no;
+    o.textContent = `${p.no} ${p.name}${p.bio?' ['+p.bio.id+']':''}（${p.style}）`;
+    og.appendChild(o);
+  });
+  palSel.appendChild(og);
+});
+// 默认选中已认可奶白版 P01
+if(DATA.palettes.some(p=>p.no==='P01')) palSel.value = 'P01';
+
+/* 快捷组合预设 */
+const PRESETS = [
+  {label:'★ 人民币奶白 × 式1 单主干汇流', styleNo:'式1', palNo:'P01'},
+  {label:'✦ 敦煌矿彩 × 式5 横带分层', styleNo:'式5', palNo:'P06'},
+  {label:'✦ 宋瓷丹砂 × 式2 双轨互证闭环', styleNo:'式2', palNo:'P07'},
+  {label:'✦ 海军铜金 × 式4 假设扇出四问', styleNo:'式4', palNo:'P08'},
+  {label:'经典雾蓝 × 式7 三列表头路线', styleNo:'式7', palNo:'P20'},
+];
+document.getElementById('gen-presets').innerHTML = PRESETS.map((pr, i)=>`
+  <button class="preset-pill" onclick="applyPreset(${i})">${pr.label}</button>`).join('');
+function applyPreset(idx){
+  const pr = PRESETS[idx];
+  const si = DATA.styles.findIndex(s=>s.no===pr.styleNo);
+  if(si>=0) styleSel.value = si;
+  if(DATA.palettes.some(p=>p.no===pr.palNo)) palSel.value = pr.palNo;
+  refreshHints();
+  toast('已切换预设：'+pr.label);
+}
+
+function curStyle(){return DATA.styles[+styleSel.value||0]}
+function curPal(){return DATA.palettes.find(p=>p.no===palSel.value) || DATA.palettes[0]}
+
+function refreshHints(){
+  const s = curStyle(), p = curPal();
+  document.getElementById('g-style-hint').textContent = s.points[0]||'';
+  document.getElementById('g-pal-hint').textContent = p.bio
+    ? `已联动生信分析 Harness 配色「${p.bio.id}」（${p.bio.status}），可与同课题火山图/热图/UMAP 保持视觉统一。`
+    : '机制通路图可再叠加「机制通路角色色」；分组图建议选“实验分组类”三色方案。';
+  renderGenVisual();
+  const promptTxt = buildPrompt(true);
+  document.getElementById('g-preview').textContent = promptTxt;
+  document.getElementById('g-char-count').textContent = promptTxt.length + ' 字';
+}
+
+function renderGenVisual(){
+  const si = +styleSel.value || 0;
+  const s = curStyle(), p = curPal();
+  const bench = s.benchmarks.slice(0,2).map(b=>`
+    <figure>
+      <img src="${b.file}" alt="${escAttr(b.label)}" loading="lazy" onclick="showLightbox(this.src,'${escAttr(b.label)}')">
+      <figcaption><span>${escHtml(b.label)}</span><span style="color:var(--accent)">放大 ↗</span></figcaption>
+    </figure>`).join('');
+  document.getElementById('g-visual').innerHTML = `
+    <div id="gen-stage-card">
+      ${styleSkeletonSvg(si, p, 'gen')}
+      ${p.bio?`<div style="margin-top:10px">${bioBridgeHtml(p.bio)}</div>`:''}
+    </div>
+    ${s.benchmarks.length?`<div class="small muted" style="margin:14px 0 6px">真实中标标书标杆参考（点击放大）：</div>
+    <div class="bench-row" style="margin-top:0">${bench}</div>`:''}
+  `;
+}
+
+styleSel.addEventListener('change',refreshHints);
+palSel.addEventListener('change',refreshHints);
+document.getElementById('g-topic').addEventListener('input',refreshHints);
+document.getElementById('g-purpose').addEventListener('change',refreshHints);
+document.getElementById('g-deliver').addEventListener('change',refreshHints);
+
+function canvasHintForPurpose(purpose){
+  if(purpose.includes('汇报') || purpose.includes('PPT')){
+    return '29.7 × 21.0 cm 横向（或 16:9 33.87 × 19.05 cm 演示版）；安全边距 1.0 cm；远距投影正文 ≥18pt（机检加 --allow-widescreen）。';
+  }
+  if(purpose.includes('论文') || purpose.includes('graphical')){
+    return '按期刊实际版心宽 1:1 自定义（通栏约 17.5 × 12.0–18.0 cm）；安全边距 0.6 cm；最终印刷正文等效字号 ≥10pt。';
+  }
+  if(purpose.includes('配套小图') || purpose.includes('分组')){
+    return '16.0 × 10.0 cm 紧凑横幅（1:1 匹配 Word 版心，免缩放失真）；安全边距 0.6 cm；正文 ≥10pt。';
+  }
+  return 'A4 纵向 21.0 × 29.7 cm（插入 Word 16 cm 版心时按缩放系数 0.76 反推 PPT 字号 ≥13.5pt，或直接 16.0 × 22.6 cm 1:1 绘制）；安全边距 0.8 cm；最终阅读正文等效 ≥10pt。';
+}
+
+function buildPrompt(full){
+  const s = curStyle(), p = curPal();
+  const topic = document.getElementById('g-topic').value.trim() || '（在此填写研究方向与主要模块）';
+  const purpose = document.getElementById('g-purpose').value;
+  const deliver = document.getElementById('g-deliver').value;
+  const roles = p.roles.map(r=>`${r.role} ${r.hex}`).join('；');
+  let txt = `请为我绘制一张标书流程图，交付${deliver}。\n\n`;
+  txt += `【内容】${purpose}。研究主题：${topic}\n`;
+  txt += `【画布】${canvasHintForPurpose(purpose)}\n`;
+  txt += `【图式】「${s.special?'特殊图式 ':s.no+' '}${s.title}」：${s.points[0]||''}\n`;
+  txt += `【配色】${p.no} ${p.name}：${roles}。文字一律 #374151，${p.no==='P01'?'暖奶白/纸白底（可与生信纸底 #FCFBF8 呼应）':'白底'}。\n`;
+  if(p.bio){
+    txt += `【生信同源联动】本方案与生信分析 Harness 配色 \`${p.bio.id}\`（${p.bio.status}）视觉同源；如需在局部小图标/统计缩略图中呼应生信原色，按固定顺序取：${p.bio.colors.slice(0,5).join('、')}。\n`;
+  }
+  txt += `\n【画法要点】\n${s.points.map((pt,i)=>`${i+1}. ${pt}`).join('\n')}\n`;
+  if(s.warn) txt += `\n【本图式特别警示】${s.warn}\n`;
+  txt += `\n【硬性铁律】\n`;
+  txt += `1. 方法信息挂在箭头旁/上，不做成框；节点只留名词短语；\n`;
+  txt += `2. 单主干类全图控制在 9-12 框（每支路 ≤3 框），分层/多面板类总层 ≤5；\n`;
+  txt += `3. 一色固定一类节点，全图 ≤5 个低饱和色相；红色只给一个对象；\n`;
+  txt += `4. 分组用虚线圆角容器，标题放容器角上；\n`;
+  txt += `5. 缩写图例紧贴图正下方；跨阶段连线走外侧通道；\n`;
+  txt += `6. 禁止：黑底截图、竖排长文、3D 渐变箭头、剪贴画、SmartArt 质感、悬空连线。\n`;
+  if(full){
+    txt += `\n【高频反模式（必须规避）】\n`;
+    DATA.antipatterns.forEach(a=>{txt += `- ${a.name}（出现频率：${a.freq}）\n`});
+  }
+  txt += `\n【交付自检】按最终阅读尺寸检查字号与线宽；节点文字可编辑、连接线附着节点（移动节点后连线跟随）；无越界、无裁切、无断线。`;
+  if(deliver.includes('PPTX')){
+    txt += `\n【PPT 要求】全部使用原生形状+可编辑文字+连接符，按“阶段→子模块→节点”分组并命名；不得把流程主体做成整页图片。`;
+  }
+  return txt;
+}
+document.getElementById('g-copy').addEventListener('click',()=>copyText(buildPrompt(true), '已复制完整绘制指令'));
+document.getElementById('g-copy-short').addEventListener('click',()=>copyText(buildPrompt(false), '已复制精简版指令'));
+refreshHints();
+
+/* ---------- 避坑与演进 ---------- */
+document.getElementById('anti-list').innerHTML = DATA.antipatterns.map((a, i)=>{
+  const fm = String(a.freq||'').match(/(\d+)\s*\/\s*(\d+)/);
+  const pct = fm && +fm[2] > 0 ? Math.round((+fm[1] / +fm[2]) * 1000) / 10 : Math.max(40, 80 - i*10);
+  const pctLabel = fm && +fm[2] > 0 ? `（${pct}% 批次检出）` : '';
+  return `<div class="anti-item">
+    <div class="anti-rank">0${a.rank}</div>
+    <div class="anti-body">
+      <h4>${escHtml(a.name)}</h4>
+      <p class="small muted">出现频率：${escHtml(a.freq)}${pctLabel}</p>
+      <div class="anti-bar-track"><div class="anti-bar-fill" style="width:${pct}%"></div></div>
+    </div>
+  </div>`;
+}).join('');
+
+document.getElementById('insight-list').innerHTML = DATA.insights.map((it, i)=>`
+  <div class="insight-tile">
+    <span class="ins-num">RULE 0${i+1}</span>
+    <h4>${escHtml(it.title)}</h4>
+    <p>${escHtml(it.body)}</p>
+  </div>`).join('');
+
+document.getElementById('era-list').innerHTML = DATA.eras.map(e=>`
+  <div class="era-row">
+    <div><b>${escHtml(e.era)}</b></div>
+    <div><div class="cell-label">工具 / 形状</div>${escHtml(e.tools)}</div>
+    <div><div class="cell-label">信息密度</div>${escHtml(e.density||'—')}</div>
+    <div><div class="cell-label">配色特征</div>${escHtml(e.color)}</div>
+  </div>`).join('');
+</script>
+</body>
+</html>
