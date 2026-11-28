@@ -1,5 +1,7 @@
 # 流程图制作 Harness
 
+**[下载 v2.1.1 压缩包](https://github.com/jerryyao46-ux/flowchart-harness/releases/download/v2.1.1/flowchart-harness-v2.1.1.zip)**（ZIP，约 5.4 MB）。解压后双击 `可视化浏览.html` 即可离线使用。
+
 > 从 **110 张真实国自然医学部中标标书技术路线图**（2003–2023）中蒸馏出的流程图制作工具箱：**12 种主图式 + 6 种特殊图式（共 18）** × **30 套精选分类配色（19 套生信分析 Harness 同源联动 + 11 套精选柔和基础）** × 指令生成器 × 离线可视化浏览器，全部离线可用。
 
 ## 这是什么
