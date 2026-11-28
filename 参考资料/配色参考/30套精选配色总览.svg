@@ -1,0 +1,688 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1208" height="1378" viewBox="0 0 1208 1378">
+<rect width="100%" height="100%" fill="#FCFBF8"/>
+<text x="28" y="34" font-family="Microsoft YaHei UI,PingFang SC,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#263D49">流程图制作 Harness v2.1 · 30 套精选配色总览</text>
+<text x="28" y="56" font-family="Microsoft YaHei UI,PingFang SC,Segoe UI,sans-serif" font-size="12" fill="#5A6C78">P01–P19 生信分析 Harness 同源联动（底色 #FCFBF8，默认 P01 人民币·真实数据奶白版） · P20–P30 精选柔和基础 · 全部通过 W3C AA</text>
+<g transform="translate(28,76)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FCFBF8" stroke="#B65F6A" stroke-width="1.6"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P01 人民币·真实数据奶白版</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">默认认可</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">奶白温润、克制凝练、默认认可。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#CDD6DB" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#CDD6DB</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#E4E9EA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E4E9EA</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#E0E8E3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E0E8E3</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F0EADF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F0EADF</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#EBD6D6" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#EBD6D6</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#FDFDFB" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FDFDFB</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#345366" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#345366</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#674C58" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#674C58</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.99:1 / 线 5.53:1 / 重点 5.17:1</text>
+</g>
+<g transform="translate(418,76)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P02 人民币·蓝红</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">rmb.blue_red</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">稳重均衡、经典票面感、学术正统。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#C2CDD5" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C2CDD5</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#E1E8EC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E1E8EC</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#E1EAE7" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E1EAE7</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F2ECE3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F2ECE3</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#E2CCCF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E2CCCF</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F6F8F9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F6F8F9</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#4B5C6A" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#4B5C6A</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#72575E" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#72575E</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.37:1 / 线 4.27:1 / 重点 4.01:1</text>
+</g>
+<g transform="translate(808,76)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P03 人民币·青紫</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">rmb.jade_violet</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">清雅沉静、玉青紫韵、层次分明。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#C1D1CC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C1D1CC</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#E1EAE7" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E1EAE7</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#F2ECE3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F2ECE3</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F3E5E7" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F3E5E7</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#D3CFDA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#D3CFDA</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F6F8F8" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F6F8F8</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#49615E" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#49615E</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#5D5C6E" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#5D5C6E</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.51:1 / 线 4.20:1 / 重点 4.12:1</text>
+</g>
+<g transform="translate(28,204)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P04 人民币·蓝赭</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">rmb.blue_ochre</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">理性厚重、冷暖克制、大项目质感。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#C2CDD5" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C2CDD5</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#E1E8EC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E1E8EC</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#EBECE4" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#EBECE4</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#EAE7EE" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#EAE7EE</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#E1D7C9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E1D7C9</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F6F8F9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F6F8F9</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#4B5C6A" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#4B5C6A</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#6F6656" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#6F6656</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.37:1 / 线 4.27:1 / 重点 3.50:1</text>
+</g>
+<g transform="translate(418,204)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P05 人民币·朱绿</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">rmb.rose_jade</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">温润醒目、朱砂映翠、主次鲜明。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#E1C9CC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E1C9CC</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#F3E5E7" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F3E5E7</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#F2ECE3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F2ECE3</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#EAE7EE" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#EAE7EE</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#C4D3CF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C4D3CF</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#FBF7F8" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FBF7F8</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#72575E" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#72575E</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#49615E" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#49615E</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.59:1 / 线 4.14:1 / 重点 4.26:1</text>
+</g>
+<g transform="translate(808,204)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P06 敦煌矿彩</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">new.mineral</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">温雅矿石感、东方韵味、高辨识度。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#C0CAD2" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C0CAD2</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#E0E6EB" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E0E6EB</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#E3EAE8" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E3EAE8</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F4ECE1" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F4ECE1</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#E0CDCA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E0CDCA</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F5F7F9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F5F7F9</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#485966" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#485966</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#6F5858" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#6F5858</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.19:1 / 线 4.36:1 / 重点 3.93:1</text>
+</g>
+<g transform="translate(28,332)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P07 宋瓷丹砂</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">new.porcelain</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">素雅瓷青、温润丹砂、清贵高级。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#C5D2D1" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C5D2D1</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#E3EBEA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E3EBEA</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#F3EEE3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F3EEE3</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#E3E8EC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E3E8EC</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#E2CECD" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E2CECD</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F6F9F8" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F6F9F8</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#4F6265" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#4F6265</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#725A5C" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#725A5C</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.63:1 / 线 4.14:1 / 重点 4.06:1</text>
+</g>
+<g transform="translate(418,332)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P08 海军铜金</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">new.navy_copper</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">硬朗理性、蓝铜质感、科技稳重。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#C0C9D3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C0C9D3</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#E0E6EB" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E0E6EB</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#E4ECE9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E4ECE9</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F1E6E9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F1E6E9</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#E2D3C7" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E2D3C7</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F5F7F9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F5F7F9</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#485867" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#485867</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#716154" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#716154</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.15:1 / 线 4.37:1 / 重点 3.54:1</text>
+</g>
+<g transform="translate(808,332)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P09 松石葡紫</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">new.turquoise_plum</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">清冽雅致、松石紫韵、现代科研。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#BDD2D4" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#BDD2D4</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#DFEBEC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#DFEBEC</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#F4EEE3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F4EEE3</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F3E7E9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F3E7E9</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#D6CBD7" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#D6CBD7</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F5F9F9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F5F9F9</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#446268" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#446268</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#61566A" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#61566A</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.54:1 / 线 4.18:1 / 重点 4.38:1</text>
+</g>
+<g transform="translate(28,460)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P10 赭金靛紫</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">new.ochre_indigo</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">明度均衡、古雅端庄、文理兼融。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#DCD1BE" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#DCD1BE</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#F0EADF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F0EADF</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#E2EBE9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E2EBE9</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F3E7E7" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F3E7E7</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#CDCDD8" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#CDCDD8</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#FAF8F5" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FAF8F5</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#6B614D" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#6B614D</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#54596B" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#54596B</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.54:1 / 线 3.87:1 / 重点 4.41:1</text>
+</g>
+<g transform="translate(418,460)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P11 灰玫瑰橄榄</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">new.rose_olive</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">低饱和复古、植物灰调、温柔克制。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#DCC9D0" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#DCC9D0</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#F1E6E9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F1E6E9</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#E3EBED" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E3EBED</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F3ECE4" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F3ECE4</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#D4D7C9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#D4D7C9</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#FAF7F8" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FAF7F8</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#6C5863" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#6C5863</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#5E6656" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#5E6656</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.53:1 / 线 4.14:1 / 重点 3.79:1</text>
+</g>
+<g transform="translate(808,460)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P12 花青藤黄</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">new.azurite_gamboge</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">书画雅韵、花青明快、结构利落。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#C1C9D5" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C1C9D5</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#E1E5ED" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E1E5ED</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#E2EBE8" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E2EBE8</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F4E8E6" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F4E8E6</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#E1DAC4" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E1DAC4</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F6F7F9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F6F7F9</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#4A576A" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#4A576A</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#706B51" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#706B51</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.18:1 / 线 4.40:1 / 重点 3.22:1</text>
+</g>
+<g transform="translate(28,588)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P13 青铜丁香</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">new.bronze_lilac</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">古铜灰绿、丁香柔紫、沉静耐看。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#CBD1CA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#CBD1CA</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#E6EAE6" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E6EAE6</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#E2EAEE" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E2EAEE</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F3ECE2" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F3ECE2</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#DAD2DE" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#DAD2DE</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F7F8F7" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F7F8F7</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#55625C" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#55625C</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#665F73" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#665F73</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.63:1 / 线 4.11:1 / 重点 3.92:1</text>
+</g>
+<g transform="translate(418,588)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P14 群青赭橘</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">xhs.ultramarine_ochre</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">对比明快、群青暖橘、重点鲜明。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#BECBD9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#BECBD9</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#DFE7EF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#DFE7EF</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#E3EBE6" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E3EBE6</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F4E7E9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F4E7E9</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#E8D6C1" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E8D6C1</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F5F7FA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F5F7FA</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#465A6E" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#465A6E</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#79644C" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#79644C</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.25:1 / 线 4.32:1 / 重点 3.40:1</text>
+</g>
+<g transform="translate(808,588)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P15 暮山紫黛</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">xhs.dusk_violet</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">沉郁雅致、紫黛青绿、学理深厚。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#C8C7D5" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C8C7D5</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#E5E5ED" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E5E5ED</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#F2EDE5" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F2EDE5</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F1E7EB" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F1E7EB</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#C8D5D2" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C8D5D2</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F7F7F9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F7F7F9</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#53556A" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#53556A</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#4E6363" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#4E6363</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.18:1 / 线 4.38:1 / 重点 3.83:1</text>
+</g>
+<g transform="translate(28,716)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P16 雾蓝莓紫</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">xhs.mist_blue_mulberry</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">清雾蓝调、莓果微红、优雅协调。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#C8CFDA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C8CFDA</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#E5E9EF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E5E9EF</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#E6EDEC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E6EDEC</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F0EEE3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F0EEE3</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#E0CDD3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E0CDD3</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F7F8FA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F7F8FA</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#525F70" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#525F70</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#6F5964" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#6F5964</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.57:1 / 线 4.15:1 / 重点 4.07:1</text>
+</g>
+<g transform="translate(418,716)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P17 苔青赤陶</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">xhs.moss_terracotta</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">自然大地、苔青暖陶、沉实稳健。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#C5D1CB" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C5D1CB</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#E3EAE7" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E3EAE7</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#F3EFE1" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F3EFE1</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#EAE5E3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#EAE5E3</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#E6D1CE" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E6D1CE</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F6F8F7" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F6F8F7</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#4F625D" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#4F625D</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#775E5D" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#775E5D</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.56:1 / 线 4.13:1 / 重点 3.77:1</text>
+</g>
+<g transform="translate(808,716)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P18 海松灰紫</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">xhs.sea_pine_lilac</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">海松青碧、柔紫呼应、清爽灵动。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#BDD2D5" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#BDD2D5</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#DFEBED" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#DFEBED</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#F2EDE4" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F2EDE4</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F2E6EA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F2E6EA</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#D3D0DF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#D3D0DF</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F5F9F9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F5F9F9</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#45626A" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#45626A</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#5D5C74" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#5D5C74</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.55:1 / 线 4.16:1 / 重点 4.11:1</text>
+</g>
+<g transform="translate(28,844)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#466E8A" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P19 论文多群色</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">xhs.multiclass_paper</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">高区分度、顶刊多群、明快规范。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#BED1DF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#BED1DF</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#DFEAF2" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#DFEAF2</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#EAE7F1" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#EAE7F1</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#E0EDE7" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E0EDE7</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#E3CBCA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E3CBCA</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F5F8FB" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F5F8FB</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#456276" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#456276</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#725658" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#725658</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.56:1 / 线 4.10:1 / 重点 4.20:1</text>
+</g>
+<g transform="translate(418,844)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P20 雾蓝纸白</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">精选柔和</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">清淡、理性、纸面感。</text>
+<rect x="12.0" y="49" width="46.3" height="32" rx="4" fill="#CFDEEA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="35.1" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#CFDEEA</text>
+<rect x="62.3" y="49" width="46.3" height="32" rx="4" fill="#E7EFF6" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="85.4" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E7EFF6</text>
+<rect x="112.6" y="49" width="46.3" height="32" rx="4" fill="#F6F8FA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="135.7" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F6F8FA</text>
+<rect x="162.9" y="49" width="46.3" height="32" rx="4" fill="#CFDEEA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="186.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#CFDEEA</text>
+<rect x="213.1" y="49" width="46.3" height="32" rx="4" fill="#FAFCFD" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="236.3" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FAFCFD</text>
+<rect x="263.4" y="49" width="46.3" height="32" rx="4" fill="#616B74" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="286.6" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#616B74</text>
+<rect x="313.7" y="49" width="46.3" height="32" rx="4" fill="#616B74" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="336.9" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#616B74</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 7.50:1 / 线 3.96:1 / 重点 3.96:1</text>
+</g>
+<g transform="translate(808,844)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P21 青瓷灰绿</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">精选柔和</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">清雅、医学感、洁净。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#BAE1DA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#BAE1DA</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#DBF1ED" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#DBF1ED</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#EFF9EC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#EFF9EC</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#EFF9EC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#EFF9EC</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#BAE1DA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#BAE1DA</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F8FCFC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F8FCFC</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#5A6D6E" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#5A6D6E</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#5A6D6E" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#5A6D6E</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 7.30:1 / 线 3.87:1 / 重点 3.87:1</text>
+</g>
+<g transform="translate(28,972)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P22 雾霭天蓝</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">精选柔和</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">开阔、理性、信任。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#B3CEE1" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#B3CEE1</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#D6E6F1" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#D6E6F1</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#E9F7FE" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E9F7FE</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#E9F7FE" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E9F7FE</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#B3CEE1" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#B3CEE1</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#F7FAFC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F7FAFC</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#576671" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#576671</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#576671" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#576671</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 6.30:1 / 线 3.62:1 / 重点 3.62:1</text>
+</g>
+<g transform="translate(418,972)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P23 浅蓝奶杏</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">精选柔和</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">柔和、冷暖平衡、友好。</text>
+<rect x="12.0" y="49" width="46.3" height="32" rx="4" fill="#CFDEEA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="35.1" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#CFDEEA</text>
+<rect x="62.3" y="49" width="46.3" height="32" rx="4" fill="#E7EFF6" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="85.4" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E7EFF6</text>
+<rect x="112.6" y="49" width="46.3" height="32" rx="4" fill="#FEEFE4" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="135.7" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FEEFE4</text>
+<rect x="162.9" y="49" width="46.3" height="32" rx="4" fill="#F8DECC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="186.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F8DECC</text>
+<rect x="213.1" y="49" width="46.3" height="32" rx="4" fill="#FAFCFD" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="236.3" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FAFCFD</text>
+<rect x="263.4" y="49" width="46.3" height="32" rx="4" fill="#616B74" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="286.6" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#616B74</text>
+<rect x="313.7" y="49" width="46.3" height="32" rx="4" fill="#706B69" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="336.9" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#706B69</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 7.50:1 / 线 3.96:1 / 重点 3.83:1</text>
+</g>
+<g transform="translate(808,972)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P24 玉绿浅米</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">精选柔和</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">温润、整洁、稳妥。</text>
+<rect x="12.0" y="49" width="46.3" height="32" rx="4" fill="#C2E2DF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="35.1" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C2E2DF</text>
+<rect x="62.3" y="49" width="46.3" height="32" rx="4" fill="#DFF1F0" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="85.4" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#DFF1F0</text>
+<rect x="112.6" y="49" width="46.3" height="32" rx="4" fill="#F7F3EA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="135.7" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F7F3EA</text>
+<rect x="162.9" y="49" width="46.3" height="32" rx="4" fill="#C2E2DF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="186.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#C2E2DF</text>
+<rect x="213.1" y="49" width="46.3" height="32" rx="4" fill="#F9FCFC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="236.3" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F9FCFC</text>
+<rect x="263.4" y="49" width="46.3" height="32" rx="4" fill="#5D6D70" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="286.6" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#5D6D70</text>
+<rect x="313.7" y="49" width="46.3" height="32" rx="4" fill="#5D6D70" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="336.9" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#5D6D70</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 7.48:1 / 线 3.92:1 / 重点 3.92:1</text>
+</g>
+<g transform="translate(28,1100)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P25 柔和三分组</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">精选柔和</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">均衡、清楚、通用。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#DDE2ED" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#DDE2ED</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#EEF2F8" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#EEF2F8</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#E7F6EF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E7F6EF</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#FEEFE4" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FEEFE4</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#F8DECC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F8DECC</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#FCFCFE" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FCFCFE</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#666D75" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#666D75</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#706B69" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#706B69</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 7.94:1 / 线 4.03:1 / 重点 4.05:1</text>
+</g>
+<g transform="translate(418,1100)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P26 藤萝浅紫</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">精选柔和</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">安静、学理、含蓄。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#D5D3E5" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#D5D3E5</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#EAE9F3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#EAE9F3</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#F4F2FF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F4F2FF</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F4F2FF" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F4F2FF</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#D5D3E5" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#D5D3E5</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#FBFBFD" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FBFBFD</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#646872" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#646872</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#646872" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#646872</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 7.01:1 / 线 3.79:1 / 重点 3.79:1</text>
+</g>
+<g transform="translate(808,1100)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P27 陶土浅橘</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">精选柔和</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">温暖、有行动感。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#F7B3AC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F7B3AC</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#FED6D2" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FED6D2</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#FFF2E4" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FFF2E4</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#FFF2E4" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FFF2E4</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#F7B3AC" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F7B3AC</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#FFF7F7" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FFF7F7</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#705C5D" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#705C5D</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#705C5D" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#705C5D</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 5.89:1 / 线 3.55:1 / 重点 3.55:1</text>
+</g>
+<g transform="translate(28,1228)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P28 杏黄浅沙</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">精选柔和</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">温暖、耐看、不喧宾。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#F8D0A3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F8D0A3</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#FEE7CD" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FEE7CD</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#F7F3EA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F7F3EA</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F7F3EA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F7F3EA</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#F8D0A3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F8D0A3</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#FFFAF6" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FFFAF6</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#70665A" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#70665A</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#70665A" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#70665A</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 7.14:1 / 线 3.89:1 / 重点 3.89:1</text>
+</g>
+<g transform="translate(418,1228)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P29 冷灰石绿</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">精选柔和</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">克制、清爽、稍带自然感。</text>
+<rect x="12.0" y="49" width="46.3" height="32" rx="4" fill="#E9EDF1" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="35.1" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E9EDF1</text>
+<rect x="62.3" y="49" width="46.3" height="32" rx="4" fill="#F6F8FA" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="85.4" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F6F8FA</text>
+<rect x="112.6" y="49" width="46.3" height="32" rx="4" fill="#E7F0E9" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="135.7" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E7F0E9</text>
+<rect x="162.9" y="49" width="46.3" height="32" rx="4" fill="#D0DFD3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="186.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#D0DFD3</text>
+<rect x="213.1" y="49" width="46.3" height="32" rx="4" fill="#FDFEFE" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="236.3" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FDFEFE</text>
+<rect x="263.4" y="49" width="46.3" height="32" rx="4" fill="#6B7176" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="286.6" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#6B7176</text>
+<rect x="313.7" y="49" width="46.3" height="32" rx="4" fill="#626C6B" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="336.9" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#626C6B</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 7.45:1 / 线 3.57:1 / 重点 3.92:1</text>
+</g>
+<g transform="translate(808,1228)">
+<rect x="0" y="0" width="372" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="12" y="22" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#263D49">P30 石墨浅灰</text>
+<text x="360" y="21" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748B">精选柔和</text>
+<text x="12" y="39" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">中性、克制、商务。</text>
+<rect x="12.0" y="49" width="40.0" height="32" rx="4" fill="#E4E4E4" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="32.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E4E4E4</text>
+<rect x="56.0" y="49" width="40.0" height="32" rx="4" fill="#F3F3F3" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="76.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F3F3F3</text>
+<rect x="100.0" y="49" width="40.0" height="32" rx="4" fill="#F7F7F6" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="120.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F7F7F6</text>
+<rect x="144.0" y="49" width="40.0" height="32" rx="4" fill="#F7F7F6" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="164.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#F7F7F6</text>
+<rect x="188.0" y="49" width="40.0" height="32" rx="4" fill="#E4E4E4" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="208.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#E4E4E4</text>
+<rect x="232.0" y="49" width="40.0" height="32" rx="4" fill="#FDFDFD" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="252.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#FDFDFD</text>
+<rect x="276.0" y="49" width="40.0" height="32" rx="4" fill="#696E72" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="296.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#696E72</text>
+<rect x="320.0" y="49" width="40.0" height="32" rx="4" fill="#696E72" stroke="#334155" stroke-opacity="0.22" stroke-width="0.8"/>
+<text x="340.0" y="94" text-anchor="middle" font-family="Consolas,monospace" font-size="8.2" fill="#475569">#696E72</text>
+<text x="12" y="107" font-family="Consolas,monospace" font-size="9" fill="#0F766E">文字 8.11:1 / 线 4.05:1 / 重点 4.05:1</text>
+</g>
+<text x="604" y="1364" text-anchor="middle" font-family="Microsoft YaHei UI,Segoe UI,sans-serif" font-size="10.5" fill="#64748B">由 维护工具/build_data.py 自动生成 · 唯一数据源：参考资料/流程图配色体系库.md</text>
+</svg>
